@@ -1,0 +1,16 @@
+{
+  "name": "arkan-labs-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arkan Labs website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "0.10.4"
+  }
+}
