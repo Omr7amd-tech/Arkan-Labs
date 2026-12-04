@@ -19,7 +19,7 @@
     el.querySelectorAll(".w").forEach((w) => { if (w.offsetTop !== top) { top = w.offsetTop; l++; } w.style.setProperty("--l", l); });
   }
   const play = (el) => { el.classList.remove("play"); void el.offsetWidth; el.classList.add("play"); };
-  const BT = ".hero h1, .head h2, h2.big, .phero h1, .mvc .big, .cta h2";
+  const BT = ".hero h1, .chh h2, .phero h1, .cta h2";
 
   /* ------------------------------------------------------------------ language: English is the page, Arabic in ar.js */
   const AR = window.ARKAN_AR || {};
@@ -110,10 +110,10 @@
     if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -12% 0px" }) : null;
   if (io && !reduce) {
-    $$(".head, .tile, .prod, .rule, .panel, .we, .site, .mvc, .split > *, .markstory > *, .ptext, .form").forEach((el, i) => {
-      el.classList.add("rv"); el.style.transitionDelay = `${(i % 3) * 90}ms`; io.observe(el);
+    $$(".chn, .chh .lead, .pillar .body, .next > div, .duo > div, .we, .prose, .markstory > *, .ptext > :not(h1), .form").forEach((el, i) => {
+      el.classList.add("rv"); el.style.transitionDelay = `${(i % 2) * 90}ms`; io.observe(el);
     });
-    $$(".steps, .cta").forEach((el) => io.observe(el));
+    $$(".steps, .cta, .pillar, .rising, .tenets").forEach((el) => io.observe(el));
     const hio = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.dataset.seen = "1"; e.target.style.setProperty("--t0", ".15s"); play(e.target); hio.unobserve(e.target); }
     }), { rootMargin: "0px 0px -18% 0px" });
@@ -122,6 +122,24 @@
     document.documentElement.classList.add("no-js");
     $$(".bt").forEach((el) => el.classList.add("play"));
   }
+
+  /* ------------------------------------------------------------------ the thread: lit as far as the reader has come */
+  const chs = $$(".ch");
+  if (chs.length && !reduce) {
+    let ticking = false;
+    const light = () => {
+      ticking = false;
+      const eye = innerHeight * 0.62;
+      chs.forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (eye - r.top) / r.height));
+        c.style.setProperty("--p", p.toFixed(4));
+        c.classList.toggle("on", eye - r.top > 140);
+      });
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(light); } }, { passive: true });
+    addEventListener("resize", light); light();
+  } else chs.forEach((c) => { c.classList.add("on"); c.style.setProperty("--p", 1); });
 
   /* ------------------------------------------------------------------ the form */
   const form = $("#form");

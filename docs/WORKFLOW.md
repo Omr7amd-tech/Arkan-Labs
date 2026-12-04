@@ -13,6 +13,7 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 | The opening | As on Mihak's site: the film has the screen, the moon large in the middle, only the bar and a cue over it. The first scroll, swipe, key or tap on the cue glides the moon to its place (beside the words on a computer, above them on a phone) and builds the words; at the top, a scroll up plays it back. Reduced motion or a link into the page: no opening. |
 | Headings | **Rise** (founders' choice, 4 Dec 2026, of three: current, rise, signal): a hairline draws under the heading, each line rises out of its own edge, one after another, and the hairline fades. The front page's headline after the opening's move; every other heading as it is reached. |
 | Site | Five pages (below) in the brand's design, English and Arabic, on the existing Node server and Neon contact form. |
+| Layout | **The thread** (4 Dec 2026, replacing the template sections): every page reads as one line down the side. Each chapter hangs on it with a lit node and a small spaced label; the line lights as far as the reader has come. Products are full-width pillars with their picture melting into the black; the open sites rise as posts; the four steps light one after another along a line; the rules are numbered tenets. Inner pages open with a large crescent at the far side. Each section appears on one page only. |
 
 ## 1. The film (tools/film)
 
@@ -55,10 +56,10 @@ The rules behind it (from Mihak's site, which tested them on real devices, and c
 
 | Page | Sections |
 |---|---|
-| **Home** `/` | The film with the headline (*Building the region's AI capabilities.*) · Why we exist · What we do (Ecosystem, How we build, Who we are) · The ecosystem (Mihak, Ameen AI) · How we build (4 steps) · What we stand on (4 rules) · Contact call |
-| **About** `/about` | Arkān: the pillars · Mission and Vision · Our story · What we stand on · Our mark · Where we are (DIFC) and Careers · Contact call |
-| **Ecosystem** `/ecosystem` | Mihak (built by Arkan Labs) · Ameen AI (in the ecosystem) · Open sites (government, financial services, health, energy: each seeking its founding partner) · Contact call |
-| **Approach** `/approach` | Partner, build, prove, scale · What we stand on · Who we work with (public, private, what we bring) · Contact call |
+| **Home** `/` | The film and headline (*Building the region's AI capabilities.*) · Why we exist · The ecosystem (Mihak, Ameen AI, the four rising sites) · How we build (4 steps) · Contact call |
+| **About** `/about` | Mission and Vision · Our story · Our mark · Where we are (DIFC) and Careers · Contact call |
+| **Ecosystem** `/ecosystem` | What stands (Mihak, built by Arkan Labs; Ameen AI, in the ecosystem) · Open sites (government, financial services, health, energy: each seeking its founding partner) · Contact call |
+| **Approach** `/approach` | The four steps (partner, build, prove, scale) · What we stand on · Who we work with (public, private, what we bring) · Contact call |
 | **Contact** `/contact` | Partner with us, Invest, Join the team (`?door=` preselects) · the form (stored in Neon, schema `arkan`) · DIFC, languages |
 | 404 | A page of its own, not the front page |
 

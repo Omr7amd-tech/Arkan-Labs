@@ -10,6 +10,7 @@ ap.add_argument("--concept", type=int, default=1); ap.add_argument("--dir", defa
 ap.add_argument("--w", type=int, default=640); ap.add_argument("--h", type=int, default=360); ap.add_argument("--samples", type=int, default=4)
 ap.add_argument("--only", type=int, nargs="*", default=None)
 ap.add_argument("--shape", default="wide"); ap.add_argument("--part", default="build")
+ap.add_argument("--ortho", type=float, default=0)   # a still of its own framing (the page pictures): 0 keeps the film's
 a = ap.parse_args(argv)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -279,7 +280,7 @@ else:           # the loop: the finished crescent; one soft current breathes rou
 # framing: wide (computers, tablets lying down) keeps the moon in the middle of a 2.37:1 frame so the page can pan it;
 # tall (phones held upright) sets the moon whole across the upper part of a 9:16 frame
 if a.shape == "wide":
-    end = 7.46; camera((0, -10, 0), (0, 0, 0), ortho=end)
+    end = a.ortho or 7.46; camera((0, -10, 0), (0, 0, 0), ortho=end)
 else:
     end = 4.44; camera((0, -10, 0), (0, 0, 0), ortho=end, shift=(0, -0.14))
 cd = sc.camera.data
