@@ -106,7 +106,7 @@ html[dir="rtl"] .shade { background: linear-gradient(270deg, rgba(0, 0, 0, .55) 
 .cue span { position: absolute; inset: 0; background: linear-gradient(180deg, transparent, var(--light)); animation: cue 2.4s var(--ease) infinite; }
 @keyframes cue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
 @media (max-aspect-ratio: 1/1) {
-  .hero { align-items: flex-end; min-height: 600px; }
+  .hero { align-items: flex-end; min-height: max(600px, calc(500px + 60vw)); }
   .shade { background: linear-gradient(0deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .65) 30%, transparent 52%); }
   html[dir="rtl"] .shade { background: linear-gradient(0deg, rgba(0, 0, 0, .92) 0%, rgba(0, 0, 0, .65) 30%, transparent 52%); }
   .htext { padding-bottom: max(40px, 6svh); }

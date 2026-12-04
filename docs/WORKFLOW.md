@@ -18,9 +18,9 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 |---|---|---|
 | 1.1 | Scene: `filmhero.py` (Blender 5.3, Cycles). All light lives in the shader, in polar coordinates round the moon's centre, so every sweep is smooth and exact. | done |
 | 1.2 | Two parts: **build** (210 frames, 7 s) and **loop** (240 frames, 8 s, driven by the frame number so frame 241 is frame 1: no seam). The build's last frame is the loop's first. | done |
-| 1.3 | Two frames: **wide** (master 2880×1216 → 1920×810) and **tall** (master 1620×2880 → 1080×1920). Rendered at 1.5× and scaled down (Lanczos) for clean thin strands; 32 samples; no denoiser (it smears hairlines). | rendering |
-| 1.4 | Glow: `bloom.py` on every frame (blue highlights only). | with 1.3 |
-| 1.5 | Encode: `encode.sh` (below). | after 1.4 |
+| 1.3 | Two frames: **wide** (master 2880×1216 → 1920×810) and **tall** (master 1620×2880 → 1080×1920). Rendered at 1.5× and scaled down (Lanczos) for clean thin strands; 32 samples; no denoiser (it smears hairlines). | done |
+| 1.4 | Glow: `bloom.py` on every frame (blue highlights only). | done |
+| 1.5 | Encode: `encode.sh` (below). Checked: the codec labels the page announces match the files; build end = loop start; the loop closes on itself. | done |
 
 Render: `tools/film/render.sh`, then `tools/film/encode.sh MASTERS public/film`.
 
@@ -43,6 +43,7 @@ The rules behind it (from Mihak's site, which tested them on real devices, and c
 - **Cached a year** and asked for by version (`?v=`): a new film takes a new `V` in `public/assets/film-early.js`.
 - **The film plays only when seen**: off screen or in a background tab it pauses.
 - **The frame follows the screen**, not a guess about the device: upright screen → tall, otherwise wide. Turning a phone switches to the other frame and goes straight to the loop.
+- **Preview**: `tools/site/preview.py OUT` makes a copy that runs from any folder (the shared preview page). It leaves out AVIF, which that host cannot review; the real site keeps it.
 - **Placement**: the film's ground is pure black like the page, so the script sets the frame at an exact size and place: the moon beside the words on a wide screen (right of them in English, left in Arabic), above them on an upright one, never on them.
 - **It starts with the page**: the script is written into the front page's `<head>`, so the film is asked for while the page is still arriving.
 
@@ -73,8 +74,8 @@ The rules behind it (from Mihak's site, which tested them on real devices, and c
 | Step | Status |
 |---|---|
 | 2.1 Pages and content (English and Arabic) | done; copy to be read by the founders |
-| 2.2 Design, desktop and phone, LTR and RTL | done; checked at 1920, 1440, 1024, iPad portrait and landscape, iPhone |
-| 2.3 Film in the hero | done with the still; video files once encoded |
+| 2.2 Design, desktop and phone, LTR and RTL | done; checked at 1920, 1440, 1024, iPad portrait and landscape, iPhone 13, iPhone SE, a phone lying down |
+| 2.3 Film in the hero | done: all parts encoded; build then loop checked on desktop and phone (Chrome), turning the phone switches frame; Safari (HEVC) to be checked on real devices after deploy |
 | 2.4 Contact form | unchanged from before (Neon); test on deploy |
 
 ## 3. Checks before going live

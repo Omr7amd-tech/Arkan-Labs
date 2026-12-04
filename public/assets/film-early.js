@@ -119,14 +119,17 @@
       lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); top = Math.min(top, r.top - box.getBoundingClientRect().top);
     }
     if (cur.s === "wide") {
-      var d = Math.min(0.62 * H, 0.37 * W), cx = (rtl ? 0.29 : 0.71) * W;
+      // sized and centred to what the screen shows: on a phone lying down the hero runs below the screen
+      var Hv = Math.min(H, window.innerHeight);
+      var d = Math.min(0.62 * Hv, 0.37 * W), cx = (rtl ? 0.29 : 0.71) * W;
       // never on the words: beside them, with a margin, shrinking if the screen is too narrow
       if (hi > lo) {
         if (!rtl) { var left = hi + 40; d = Math.min(d, (W - 24 - left) / 0.95); cx = Math.max(cx, left + d / 2); }
         else { var right = lo - 40; d = Math.min(d, (right - 24) / 0.95); cx = Math.min(cx, right - d / 2); }
       }
       d = Math.max(d, 160);
-      h = d / 0.69; w = h * 1920 / 810; x = cx - w / 2; y = H / 2 - h / 2;
+      var cy = Math.max(Hv / 2, 64 + d / 2);
+      h = d / 0.69; w = h * 1920 / 810; x = cx - w / 2; y = cy - h / 2;
     } else {
       // above the words: as large as the space between the bar and the words allows
       var room = (top < H ? top : 0.55 * H) - 72 - 28;
