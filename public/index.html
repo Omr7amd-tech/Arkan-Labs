@@ -26,9 +26,15 @@
   };
   var seen = false;
   try { seen = sessionStorage.getItem("arkan-built") === "1"; } catch (e) { /* storage off */ }
-  // the words wait for the build to finish the first time; afterwards they come at once
-  document.documentElement.classList.add(seen ? "built" : "building");
-  if (quiet()) document.documentElement.classList.add("quiet");
+  // The opening, as on Mihak's site: the film has the screen, the moon in the middle, nothing over it but the bar and
+  // the cue. The first scroll, swipe or key down plays one move (site.js): the moon goes to its place beside or above
+  // the words, and the words are built. Reduced motion, Save-Data, or a link into the page: no opening.
+  var root = document.documentElement;
+  if (quiet()) root.classList.add("quiet");
+  else if (!location.hash || /^#(current|rise|signal)$/.test(location.hash)) {
+    root.classList.add("opening");
+    try { history.scrollRestoration = "manual"; } catch (e) { /* fine */ }
+  }
 
   function video(name, loop) {
     var v = document.createElement("video");
@@ -121,7 +127,7 @@
     var words = document.querySelector(".htext"), kids = words ? words.children : [], lo = W, hi = 0, top = H;
     for (var k = 0; k < kids.length; k++) {
       var r = kids[k].getBoundingClientRect(); if (!r.width) continue;
-      lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); top = Math.min(top, r.top - box.getBoundingClientRect().top);
+      lo = Math.min(lo, r.left); hi = Math.max(hi, r.right); top = Math.min(top, r.top - (box.parentNode || box).getBoundingClientRect().top);   // the host: the frame itself may be scaled for the opening
     }
     if (cur.s === "wide") {
       // sized and centred to what the screen shows: on a phone lying down the hero runs below the screen
@@ -141,12 +147,22 @@
       var dt = Math.max(Math.min(0.86 * W, room), 140), cy = 72 + 10 + dt / 2;
       w = dt / 0.86; h = w * 1920 / 1080; x = W / 2 - w / 2; y = cy - 0.36 * h;
     }
+    // the opening: the whole frame moved and scaled so the moon sits in the middle of the screen, larger; the move to
+    // the words is this transform going to none (site.css), so the film never stops or jumps
+    var fx = x + w / 2, fy = y + (cur.s === "wide" ? h / 2 : 0.36 * h), fd = cur.s === "wide" ? 0.69 * h : 0.86 * w;
+    var Hs = Math.min(H, window.innerHeight);
+    var d0 = cur.s === "wide" ? Math.min(0.74 * Hs, 0.56 * W) : Math.min(0.86 * W, 0.58 * Hs);
+    var cy0 = Math.max(Hs / 2, 64 + d0 / 2);
+    box.style.transition = "none";                 // a new size or place is taken at once; only the move itself glides
+    box.style.transformOrigin = fx.toFixed(1) + "px " + fy.toFixed(1) + "px";
+    box.style.setProperty("--open", "translate(" + (W / 2 - fx).toFixed(1) + "px, " + (cy0 - fy).toFixed(1) + "px) scale(" + (d0 / fd).toFixed(4) + ")");
     var els = box.querySelectorAll("video, img");
     for (var i = 0; i < els.length; i++) {
       var st = els[i].style;
       st.left = x.toFixed(1) + "px"; st.top = y.toFixed(1) + "px"; st.width = w.toFixed(1) + "px"; st.height = h.toFixed(1) + "px";
       st.right = "auto"; st.bottom = "auto"; st.objectFit = "fill";
     }
+    void box.offsetWidth; box.style.transition = "";
   }
   var t = 0;
   function resized() {
