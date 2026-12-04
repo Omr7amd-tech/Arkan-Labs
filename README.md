@@ -1,11 +1,16 @@
 # Arkan Labs
 
-The Arkan Labs website: an opening film rendered in Blender and played by the scroll, then the ecosystem
-(Mihak, Ameen), how capabilities are built, principles, who we work with, about, and a contact form.
+The Arkan Labs website: five pages (Home, About, Ecosystem, Approach, Contact) in English and Arabic, opened by the
+film **Thread** (the woven crescent built from a single hairline), and a contact form stored in Postgres.
 
-- `public/`: the site (HTML, CSS, JS, images and the film's frames in `public/film/`).
-- `server.js`: a small Node server that serves `public/` and stores contact messages in Postgres (Neon),
-  in a schema of its own (`arkan.contact_requests`).
+- `public/`: the site. The pages are written by `tools/site/build.py`; the Arabic is `public/assets/ar.js`.
+- `public/film/`: the film for every device (wide and tall, HEVC and H.264, a light version, the still).
+- `tools/film/`: how the film is made (`render.sh`, then `encode.sh`).
+- `brand/`: the design reference and the logo files.
+- `docs/WORKFLOW.md`: the plan, the decisions, the checks, and what is left.
+- `server.js`: a small Node server: the pages, byte ranges for the film (Safari needs them), and the contact form
+  (Neon, schema `arkan`).
 - `render.yaml`: the Render service.
 
-Run it: `npm install`, then `DATABASE_URL=... node server.js` (without `DATABASE_URL` the form answers that it is unavailable).
+Run it: `npm install`, then `DATABASE_URL=... node server.js` (without `DATABASE_URL` the form answers that it is
+unavailable). After editing text: `python3 tools/site/build.py`.

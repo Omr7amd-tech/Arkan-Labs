@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact · Arkan Labs</title>
+<meta name="description" content="Bring us the problem that matters most. Partner with us, invest, or join the team.">
+<meta property="og:title" content="Contact · Arkan Labs">
+<meta property="og:description" content="Bring us the problem that matters most. Partner with us, invest, or join the team.">
+<meta property="og:image" content="/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+</head>
+<body class="p-contact">
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="bar" id="bar">
+  <div class="in">
+    <a class="brand" href="/" aria-label="Arkan Labs, home"><img class="mk" src="/img/mark-128.webp" alt="" width="128" height="128"><span class="word">ARKAN <b>LABS</b></span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/about" data-i18n="nav.about">About</a><a href="/ecosystem" data-i18n="nav.eco">Ecosystem</a><a href="/approach" data-i18n="nav.approach">Approach</a>
+      <button class="lang" id="lang" type="button" lang="ar">العربية</button>
+      <a class="pill" href="/contact" aria-current="page" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<main id="main">
+<section class="phero contact">
+  <div class="in cgrid">
+    <div class="ptext">
+      <span class="label"><span data-i18n="ct.chip">Contact</span></span>
+      <h1 data-i18n="ct.h">Bring us the problem that matters most.</h1>
+      <p class="lead" data-i18n="ct.p">A few lines are enough. We read every message, in Arabic or English.</p>
+      <dl class="facts">
+        <div><dt data-i18n="ct.w">Where</dt><dd data-i18n="ct.w.p">Dubai International Financial Centre, Dubai</dd></div>
+        <div><dt data-i18n="ct.l">Languages</dt><dd data-i18n="ct.l.p">Arabic and English</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="form" novalidate>
+      <fieldset class="doors">
+        <legend data-i18n="ct.door">I would like to</legend>
+        <label><input type="radio" name="door" value="partner" checked><span data-i18n="ct.d1">Partner with us</span></label>
+        <label><input type="radio" name="door" value="invest"><span data-i18n="ct.d2">Invest</span></label>
+        <label><input type="radio" name="door" value="join"><span data-i18n="ct.d3">Join the team</span></label>
+      </fieldset>
+      <div class="grid">
+        <label><span data-i18n="ct.name">Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="ct.org">Organisation</span><input name="organisation" autocomplete="organization"></label>
+        <label><span data-i18n="ct.role">Role</span><input name="role" autocomplete="organization-title"></label>
+        <label><span data-i18n="ct.email">Email</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label><span data-i18n="ct.msg">The problem, in a few lines</span><textarea name="message" rows="6" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="send"><button class="pill lg" type="submit" id="sendbtn" data-i18n="ct.send">Send</button><p class="msg" id="msg" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="in">
+    <div class="ftop">
+      <div class="fbrand">
+        <a class="brand" href="/"><img class="mk" src="/img/mark-128.webp" alt="" width="128" height="128"><span class="word">ARKAN <b>LABS</b></span></a>
+        <p data-i18n="ft.line">Building the region's AI capabilities.</p>
+      </div>
+      <div class="fcols">
+        <div><small data-i18n="ft.co">Company</small><a href="/about" data-i18n="nav.about">About</a><a href="/approach" data-i18n="nav.approach">Approach</a><a href="/contact?door=join" data-i18n="ft.join">Careers</a></div>
+        <div><small data-i18n="ft.eco">Ecosystem</small><a href="/ecosystem#mihak">Mihak</a><a href="/ecosystem#ameen">Ameen AI</a><a href="/ecosystem#open" data-i18n="ft.open">Open sites</a></div>
+        <div><small data-i18n="ft.ct">Contact</small><a href="/contact?door=partner" data-i18n="ct.d1">Partner with us</a><a href="/contact?door=invest" data-i18n="ct.d2">Invest</a><a href="/contact?door=join" data-i18n="ct.d3">Join the team</a></div>
+      </div>
+    </div>
+    <div class="legal"><span data-i18n="ft.legal">© 2026 Arkan Labs · Dubai International Financial Centre</span><span class="hair" aria-hidden="true"></span></div>
+  </div>
+</footer>
+<script src="/assets/ar.js?v=4" defer></script>
+<script src="/assets/site.js?v=4" defer></script>
+</body>
+</html>

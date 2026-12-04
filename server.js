@@ -13,6 +13,7 @@ const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png",
   ".svg": "image/svg+xml", ".ico": "image/x-icon", ".txt": "text/plain; charset=utf-8", ".xml": "application/xml",
+  ".mp4": "video/mp4", ".avif": "image/avif", ".woff2": "font/woff2",
 };
 
 // Arkan's messages live in a schema of their own, apart from every other table in the database
@@ -83,19 +84,38 @@ async function contact(req, res) {
   }
 }
 
-function file(req, res) {
-  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+// the pages: /about is about.html; anything unknown is a 404 page, not the front page
+function resolve(p) {
   if (p.endsWith("/")) p += "index.html";
-  const full = path.normalize(path.join(ROOT, p));
+  if (!path.extname(p)) p += ".html";
+  return path.normalize(path.join(ROOT, p));
+}
+
+function file(req, res) {
+  let p;
+  try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return send(res, 400, "Bad request", "text/plain"); }
+  const full = resolve(p);
   if (!full.startsWith(ROOT)) return send(res, 403, "Forbidden", "text/plain");
   fs.stat(full, (err, st) => {
     if (err || !st.isFile()) {
-      // every unknown address shows the site, which routes itself
-      return fs.readFile(path.join(ROOT, "index.html"), (e2, b) => (e2 ? send(res, 404, "Not found", "text/plain") : send(res, 200, b, TYPES[".html"], { "Cache-Control": "no-cache" })));
+      return fs.readFile(path.join(ROOT, "404.html"), (e2, b) => (e2 ? send(res, 404, "Not found", "text/plain") : send(res, 404, b, TYPES[".html"], { "Cache-Control": "no-cache" })));
     }
     const ext = path.extname(full).toLowerCase();
-    const cache = /\/(film|img|fonts)\//.test(full) ? "public, max-age=31536000, immutable" : ext === ".html" ? "no-cache" : "public, max-age=3600";
-    res.writeHead(200, { "Content-Type": TYPES[ext] || "application/octet-stream", "Content-Length": st.size, "Cache-Control": cache, "X-Content-Type-Options": "nosniff" });
+    // the film and images are asked for by version (?v=), so they are kept a year
+    const cache = /[\/](film|img|fonts)[\/]/.test(full) ? "public, max-age=31536000, immutable" : ext === ".html" ? "no-cache" : "public, max-age=3600";
+    const head = { "Content-Type": TYPES[ext] || "application/octet-stream", "Cache-Control": cache, "X-Content-Type-Options": "nosniff", "Accept-Ranges": "bytes" };
+    // byte ranges: Safari on iPhone, iPad and Mac plays a video only from a server that answers them (206, Content-Range)
+    const range = req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range.trim());
+    if (range) {
+      let a = range[1] === "" ? null : Number(range[1]), b = range[2] === "" ? null : Number(range[2]);
+      if (a === null) { a = Math.max(0, st.size - b); b = st.size - 1; }        // the last b bytes
+      if (b === null || b >= st.size) b = st.size - 1;
+      if (a > b || a >= st.size) { res.writeHead(416, { "Content-Range": `bytes */${st.size}` }); return res.end(); }
+      res.writeHead(206, { ...head, "Content-Range": `bytes ${a}-${b}/${st.size}`, "Content-Length": b - a + 1 });
+      if (req.method === "HEAD") return res.end();
+      return fs.createReadStream(full, { start: a, end: b }).pipe(res);
+    }
+    res.writeHead(200, { ...head, "Content-Length": st.size });
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(full).pipe(res);
   });
