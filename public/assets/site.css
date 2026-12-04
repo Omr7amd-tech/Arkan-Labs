@@ -99,7 +99,7 @@ html[dir="rtl"] .shade { background: linear-gradient(270deg, rgba(0, 0, 0, .55) 
 .htext h1 { font-size: clamp(36px, 4.6vw, 68px); }
 .htext .lead { margin-top: 24px; }
 .htext > * { opacity: 0; transform: translateY(14px); animation: rise 1.4s var(--ease) forwards; }
-.htext > :nth-child(1) { animation-delay: 2.4s; } .htext > :nth-child(2) { animation-delay: 2.8s; } .htext > :nth-child(3) { animation-delay: 3.1s; }
+.htext > :nth-child(1) { animation-delay: 4.8s; } .htext > :nth-child(2) { animation-delay: 5.2s; } .htext > :nth-child(3) { animation-delay: 5.5s; }
 .built .htext > *, .quiet .htext > * { animation-delay: .3s !important; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 .cue { position: absolute; bottom: 26px; left: 50%; width: 1px; height: 48px; overflow: hidden; transform: translateX(-50%); }
