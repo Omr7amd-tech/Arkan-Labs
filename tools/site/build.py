@@ -72,7 +72,7 @@ def page(name, title, desc, body, film=False):
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#070C1D">
 <link rel="icon" href="/img/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,10 +144,10 @@ def rules():
         f'<li>{t(f"pr.{i}.h", h, "h3")}{t(f"pr.{i}.p", p, "p")}</li>' for i, (h, p) in enumerate(RULES, 1)) + "</ol>"
 
 
-def pillar(key, name, arname, img, alt, badge, line, p, pts, href, go, full=True, flip=False):
+def pillar(key, name, arname, img, alt, badge, line, p, pts, href, go, full=True, flip=False, logo=False):
     pts_html = "".join(t(f"eco.{key}.{i}", x, "li") for i, x in enumerate(pts, 1)) if full else ""
     return f'''<article class="pillar{' flip' if flip else ''}{' full' if full else ''}" id="{key}">
-  <div class="pic"><img src="/img/{img}" alt="{html.escape(alt)}" loading="lazy" width="1200" height="750"></div>
+  <div class="pic{' logo' if logo else ''}"><img src="/img/{img}" alt="{html.escape(alt)}" loading="lazy" width="1200" height="750"></div>
   <div class="body">
     {t(f"eco.{key}.badge", badge, "span", "badge")}
     <div class="name"><h3>{name}</h3><span lang="ar" class="arn">{arname}</span></div>
@@ -159,7 +159,7 @@ def pillar(key, name, arname, img, alt, badge, line, p, pts, href, go, full=True
 </article>'''
 
 
-MIHAK = dict(key="mihak", name="Mihak", arname="مِحَك", img="mihak.webp", alt="Mihak's seal around a contractor bill, every line checked",
+MIHAK = dict(key="mihak", name="Mihak", arname="مِحَك", img="mihak-seal.webp", logo=True, alt="Mihak's seal",
              badge="Built by Arkan Labs", line="Contractor bills, checked before they are paid.",
              p="Mihak checks every contractor's bill against the contract, against what was measured on site, and works every figure out again. Each finding shows its proof; the organisation's own reviewer decides.",
              pts=["Two audits and a recalculation", "Every finding with its proof", "For whoever pays contractors, public or private"],

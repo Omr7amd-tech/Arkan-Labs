@@ -14,6 +14,8 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 | Headings | **Rise** (founders' choice, 4 Dec 2026, of three: current, rise, signal): a hairline draws under the heading, each line rises out of its own edge, one after another, and the hairline fades. The front page's headline after the opening's move; every other heading as it is reached. |
 | Site | Five pages (below) in the brand's design, English and Arabic, on the existing Node server and Neon contact form. |
 | Layout | **The thread** (4 Dec 2026, replacing the template sections): every page reads as one line down the side. Each chapter hangs on it with a lit node and a small spaced label; the line lights as far as the reader has come. Products are full-width pillars with their picture melting into the black; the open sites rise as posts; the four steps light one after another along a line; the rules are numbered tenets. Inner pages open with a large crescent at the far side. Each section appears on one page only. |
+| Colour of the site | **Deep navy with blue undertones** (#070C1D, as on Mihak's site, founders, 4 Dec 2026: pure black was "too black"), with soft blue lights behind the chapters. The film's black blends into the navy; its threads are unchanged. |
+| Mihak on the site | **Mihak's own logo**, the seal with the tick (from the Mihak project, `server/static/seal-night.svg`), glowing; not a picture of a bill. |
 
 ## 1. The film (tools/film)
 
