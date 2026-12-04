@@ -10,6 +10,8 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 | Mihak, Ameen AI | They have their own design references. On the Arkan site they appear only as members of the ecosystem, with their own pictures and links, never inside the Arkan logo or film. |
 | Film | **Thread**: the hairline closes the circle, the nine rim threads are laid one after another, then the face is filled ring by ring. It builds in order and in place; the black middle of the crescent is never lit. |
 | Film on the site | As on Mihak's site: it opens the front page full screen and starts with the page. It plays the build once a visit, then rests in a seamless loop (a soft current breathing once round the lit rim). |
+| The opening | As on Mihak's site: the film has the screen, the moon large in the middle, only the bar and a cue over it. The first scroll, swipe, key or tap on the cue glides the moon to its place (beside the words on a computer, above them on a phone) and builds the words; at the top, a scroll up plays it back. Reduced motion or a link into the page: no opening. |
+| Headings | **Rise** (founders' choice, 4 Dec 2026, of three: current, rise, signal): a hairline draws under the heading, each line rises out of its own edge, one after another, and the hairline fades. The front page's headline after the opening's move; every other heading as it is reached. |
 | Site | Five pages (below) in the brand's design, English and Arabic, on the existing Node server and Neon contact form. |
 
 ## 1. The film (tools/film)

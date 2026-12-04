@@ -6,25 +6,15 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
 
-  /* ------------------------------------------------------------------ the words are built (site.css, .bt)
-     The way is chosen in data-build on <html>; while the founders choose, ?build=current|rise|signal in the address. */
-  const BUILDS = { current: "1.7s", rise: "1.55s", signal: "1.45s" };
-  const asked = new URLSearchParams(location.search).get("build") || location.hash.slice(1);
-  root.dataset.build = BUILDS[asked] ? asked : "current";
-  root.style.setProperty("--after", BUILDS[root.dataset.build]);
+  /* ------------------------------------------------------------------ the words are built (site.css, .bt: rise) */
   const esc = (x) => x.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   function split(el) {
     const text = el.textContent.trim();
     el.setAttribute("aria-label", text);
-    if (root.dataset.build === "current") {
-      el.innerHTML = `<span class="sw" aria-hidden="true">${esc(text)}</span>`;
-      el.style.setProperty("--dur", `${Math.min(2.6, Math.max(1.4, text.length * 0.045)).toFixed(2)}s`);
-      return;
-    }
     el.innerHTML = text.split(/\s+/).map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}"><span>${esc(w)}</span></span>`).join(" ");
     lines(el);
   }
-  function lines(el) { // each word's line, for the rise: words on one line rise together
+  function lines(el) { // each word's line: the words of one line rise together
     let top = null, l = -1;
     el.querySelectorAll(".w").forEach((w) => { if (w.offsetTop !== top) { top = w.offsetTop; l++; } w.style.setProperty("--l", l); });
   }

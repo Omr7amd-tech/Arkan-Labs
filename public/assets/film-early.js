@@ -26,7 +26,7 @@
   // the words, and the words are built. Reduced motion, Save-Data, or a link into the page: no opening.
   var root = document.documentElement;
   if (quiet()) root.classList.add("quiet");
-  else if (!location.hash || /^#(current|rise|signal)$/.test(location.hash)) {
+  else if (!location.hash) {
     root.classList.add("opening");
     try { history.scrollRestoration = "manual"; } catch (e) { /* fine */ }
   }

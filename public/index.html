@@ -31,7 +31,7 @@
   // the words, and the words are built. Reduced motion, Save-Data, or a link into the page: no opening.
   var root = document.documentElement;
   if (quiet()) root.classList.add("quiet");
-  else if (!location.hash || /^#(current|rise|signal)$/.test(location.hash)) {
+  else if (!location.hash) {
     root.classList.add("opening");
     try { history.scrollRestoration = "manual"; } catch (e) { /* fine */ }
   }
@@ -207,7 +207,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=5">
+<link rel="stylesheet" href="/assets/site.css?v=6">
 </head>
 <body class="p-home">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -318,7 +318,7 @@
     <div class="legal"><span data-i18n="ft.legal">© 2026 Arkan Labs · Dubai International Financial Centre</span><span class="hair" aria-hidden="true"></span></div>
   </div>
 </footer>
-<script src="/assets/ar.js?v=5" defer></script>
-<script src="/assets/site.js?v=5" defer></script>
+<script src="/assets/ar.js?v=6" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
 </body>
 </html>

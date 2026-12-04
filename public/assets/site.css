@@ -296,51 +296,22 @@ html[dir="rtl"] .legal .hair { background: linear-gradient(270deg, rgba(91, 140,
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .steps .line, .cta .ring circle { transition: none; } }
 
 /* ------------------------------------------------------------------ the words are built (.bt: site.js splits them)
-   Three ways, to choose from (html data-build, ?build= in the address while choosing):
-   current  the film's own move: a point of light runs through the line in reading order and leaves it lit
-   rise     each line rises out of its own edge, one after another, over a hairline that draws and fades
-   signal   each word arrives as a signal: out of a blur, a blue-white flash, then settling to the ink */
-.bt .w { display: inline-block; }
-.bt.play { --t0: 0s; }
-.opening .hero .bt * { animation: none !important; }
-
-/* current */
-[data-build="current"] .bt .sw { background-image: linear-gradient(90deg, var(--ink) 0 44%, #fff 47.5%, #A9C6FF 49.5%, rgba(91, 140, 255, .0) 52%); background-size: 320% 100%; background-repeat: no-repeat; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
-[data-build="current"] .bt.play .sw { animation: current var(--dur, 1.9s) cubic-bezier(.45, .05, .3, 1) var(--t0) forwards; }
-[data-build="current"][dir="rtl"] .bt .sw { background-image: linear-gradient(270deg, var(--ink) 0 44%, #fff 47.5%, #A9C6FF 49.5%, rgba(91, 140, 255, .0) 52%); background-position: 0 0; }
-[data-build="current"][dir="rtl"] .bt.play .sw { animation-name: current-rtl; }
-[data-build="current"] .bt.play { animation: glow calc(var(--dur, 1.9s) + .6s) ease-out var(--t0) both; }
-@keyframes current { to { background-position: 0 0; } }
-@keyframes current-rtl { to { background-position: 100% 0; } }
-@keyframes glow { 0%, 60% { filter: drop-shadow(0 0 12px rgba(91, 140, 255, .55)); } 100% { filter: drop-shadow(0 0 0 rgba(91, 140, 255, 0)); } }
-
-/* rise */
-[data-build="rise"] .bt { position: relative; }
-[data-build="rise"] .bt .w { overflow: hidden; vertical-align: top; padding-block: .02em .12em; margin-block: -.02em -.12em; }
-[data-build="rise"] .bt .w > span { display: inline-block; transform: translateY(108%); }
-[data-build="rise"] .bt.play .w > span { animation: up 1.15s var(--ease) calc(var(--t0) + .35s + var(--l) * .16s + var(--i) * .012s) forwards; }
-[data-build="rise"] .bt::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -14px; width: min(100%, 520px); height: 1px; background: linear-gradient(90deg, var(--light), rgba(91, 140, 255, 0)); transform: scaleX(0); transform-origin: left; opacity: 0; }
-[data-build="rise"][dir="rtl"] .bt::after { background: linear-gradient(270deg, var(--light), rgba(91, 140, 255, 0)); transform-origin: right; }
-[data-build="rise"] .bt.play::after { animation: hair 2.2s var(--ease) var(--t0) forwards; }
+   Rise (founders' choice, 4 Dec 2026): a hairline draws under the heading, then each line rises out of its own edge,
+   one after another, and the hairline fades. */
+:root { --after: 1.55s; }
+.bt { position: relative; }
+.bt .w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .02em .12em; margin-block: -.02em -.12em; }
+.bt .w > span { display: inline-block; transform: translateY(108%); }
+.bt.play .w > span { animation: up 1.15s var(--ease) calc(var(--t0, 0s) + .35s + var(--l) * .16s + var(--i) * .012s) forwards; }
+.bt::after { content: ""; position: absolute; inset-inline-start: 0; bottom: -14px; width: min(100%, 520px); height: 1px; background: linear-gradient(90deg, var(--light), rgba(91, 140, 255, 0)); transform: scaleX(0); transform-origin: left; opacity: 0; }
+html[dir="rtl"] .bt::after { background: linear-gradient(270deg, var(--light), rgba(91, 140, 255, 0)); transform-origin: right; }
+.bt.play::after { animation: hair 2.2s var(--ease) var(--t0, 0s) forwards; }
+.opening .hero .bt *, .opening .hero .bt::after { animation: none !important; }
 @keyframes up { to { transform: none; } }
 @keyframes hair { 0% { transform: scaleX(0); opacity: 1; } 40% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
-/* signal */
-[data-build="signal"] .bt .w > span { display: inline-block; opacity: 0; }
-[data-build="signal"] .bt.play .w > span { animation: signal 1.4s cubic-bezier(.2, .6, .2, 1) calc(var(--t0) + var(--i) * .085s) forwards; }
-@keyframes signal {
-  0% { opacity: 0; filter: blur(9px); color: var(--ice); text-shadow: 0 0 0 rgba(127, 166, 255, 0); }
-  22% { opacity: .55; filter: blur(2px); color: #fff; text-shadow: 0 0 22px rgba(127, 166, 255, .9); }
-  28% { opacity: .3; }
-  36% { opacity: 1; filter: blur(0); color: #fff; text-shadow: 0 0 18px rgba(127, 166, 255, .85), 0 0 2px rgba(255, 255, 255, .8); }
-  100% { opacity: 1; filter: blur(0); color: var(--ink); text-shadow: 0 0 0 rgba(127, 166, 255, 0); }
-}
-
 /* until a heading is reached, its words wait; reduced motion: as they are */
-.bt:not(.play) .sw { background-position: 100% 0; }
 @media (prefers-reduced-motion: reduce) {
-  .bt .sw { background: none !important; color: inherit !important; -webkit-background-clip: border-box !important; }
   .bt .w > span { transform: none !important; opacity: 1 !important; animation: none !important; }
   .bt::after { display: none; }
-  .bt { animation: none !important; }
 }
