@@ -8,7 +8,7 @@ import pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROOT / "public"
-V = "6"   # asset version: bump when site.css, site.js, ar.js or the film change (files are cached)
+V = "7"   # asset version: bump when site.css, site.js, ar.js or the film change (files are cached)
 
 
 def t(key, text, tag="span", cls="", attrs=""):

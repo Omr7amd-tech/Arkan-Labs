@@ -8,9 +8,9 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 |---|---|
 | Brand | The woven crescent (the Gather version) on obsidian black; ARKAN LABS in Michroma, on one line beside the mark. The name is never translated, on Arabic pages too. Reference: `brand/index.html`. |
 | Mihak, Ameen AI | They have their own design references. On the Arkan site they appear only as members of the ecosystem, with their own pictures and links, never inside the Arkan logo or film. |
-| Film | **Thread**: the hairline closes the circle, the nine rim threads are laid one after another, then the face is filled ring by ring. It builds in order and in place; the black middle of the crescent is never lit. |
-| Film on the site | As on Mihak's site: it opens the front page full screen and starts with the page. It plays the build once a visit, then rests in a seamless loop (a soft current breathing once round the lit rim). |
-| The opening | As on Mihak's site: the film has the screen, the moon large in the middle, only the bar and a cue over it. The first scroll, swipe, key or tap on the cue glides the moon to its place (beside the words on a computer, above them on a phone) and builds the words; at the top, a scroll up plays it back. Reduced motion or a link into the page: no opening. |
+| Film | **The eclipse** (founders' choice, 6 Dec 2026): a logo intro. A total eclipse, only a ring of light round the dark disc; the light breaks the lower left edge; the shadow slides off and the logo's own crescent is revealed; the crescent glides to its place; ARKAN LABS is revealed by a sweep of light; it holds on the logo. The mark is never redrawn: the light reveals the brand's own files. (Thread, the earlier film, is retired.) |
+| Film on the site | As on Mihak's site: it covers the front page's hero and starts with the page. The intro plays once a visit, then a seamless loop on the logo (a soft light passes once along the crescent's lit rim). |
+| The opening | As on Mihak's site: the film has the screen, only the bar (its own logo held back) and, once the logo stands, a cue over it. The first scroll, swipe, key or tap on the cue raises the logo to its place above the words and builds the words; at the top, a scroll up plays it back. Reduced motion, Save-Data or a link into the page: no opening, the still (the logo). |
 | Headings | **Rise** (founders' choice, 4 Dec 2026, of three: current, rise, signal): a hairline draws under the heading, each line rises out of its own edge, one after another, and the hairline fades. The front page's headline after the opening's move; every other heading as it is reached. |
 | Site | Five pages (below) in the brand's design, English and Arabic, on the existing Node server and Neon contact form. |
 
@@ -18,36 +18,32 @@ Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the 
 
 | Step | What | Status |
 |---|---|---|
-| 1.1 | Scene: `filmhero.py` (Blender 5.3, Cycles). All light lives in the shader, in polar coordinates round the moon's centre, so every sweep is smooth and exact. | done |
-| 1.2 | Two parts: **build** (210 frames, 7 s) and **loop** (240 frames, 8 s, driven by the frame number so frame 241 is frame 1: no seam). The build's last frame is the loop's first. | done |
-| 1.3 | Two frames: **wide** (master 2880×1216 → 1920×810) and **tall** (master 1620×2880 → 1080×1920). Rendered at 1.5× and scaled down (Lanczos) for clean thin strands; 32 samples; no denoiser (it smears hairlines). | done |
-| 1.4 | Glow: `bloom.py` on every frame (blue highlights only). | done |
-| 1.5 | Encode: `encode.sh` (below). Checked: the codec labels the page announces match the files; build end = loop start; the loop closes on itself. | done |
+| 1.1 | `intro.py` draws every frame: the intro (8 s) and the loop (8 s, its first frame the intro's last, its last frame its first: no seam). The crescent is `brand/arkan-mark.png` (the logo's mark at twice its resolution), the words `brand/arkan-logo.png`, at the logo's own positions; the shadow is fit to the mark's own pixels (radius 0.77, centre 0.39 up and right at 35 degrees). | done |
+| 1.2 | Two frames: **wide** 2880×1216 (the logo across half the width, which a 4:3 tablet still shows whole) and **tall** 1440×2560 (the logo across 72%, which a 19.5:9 phone still shows whole). | done |
+| 1.3 | `encode-intro.sh MASTERS`: every version below. | done |
 
-Render: `tools/film/render.sh`, then `tools/film/encode.sh MASTERS public/film`.
+Draw: `python3 tools/film/intro.py MASTERS/wide-intro --shape wide --part intro` (and `wide-loop`, `tall-intro`, `tall-loop`), then `tools/film/encode-intro.sh MASTERS`.
 
-### Delivery for every device (`public/film/`)
+### Delivery for every device (`public/film/`), as on Mihak's site
 
 | File | For |
 |---|---|
-| `thread-wide-build`, `thread-wide-loop` (`.hevc.mp4`, `.h264.mp4`) | Computers and tablets lying down: 1920×810, the moon in the middle of a wide frame |
-| `thread-tall-build`, `thread-tall-loop` (`.hevc.mp4`, `.h264.mp4`) | Anything upright (phones, tablets standing): 1080×1920, the moon across the top |
-| `thread-wide-lite.mp4`, `thread-tall-lite.mp4` | iPhone or iPad in Low Power Mode, which refuses video: Safari animates an MP4 given as an image |
-| `thread-wide`, `thread-tall` (`.avif`, `.webp`, `.jpg`) | The still (finished crescent): reduced motion, Save-Data, and anything that cannot play video |
+| `eclipse-wide-2880-intro`, `-loop` (`.hevc.mp4`, `.h264.mp4`) | Computers and tablets lying down whose screen has more than Full HD's pixels (a Retina Mac) |
+| `eclipse-wide-1920-intro`, `-loop` | Other computers and tablets lying down |
+| `eclipse-tall-1440-intro`, `-loop` | Anything upright with more than Full HD's pixels (a recent iPhone) |
+| `eclipse-tall-1080-intro`, `-loop` | Other upright screens |
+| `eclipse-wide-lite.mp4`, `eclipse-tall-lite.mp4` | iPhone or iPad in Low Power Mode, which refuses video: Safari animates an MP4 given as an image |
+| `eclipse-wide`, `eclipse-tall` (`.avif`, `.webp`, `.jpg`) | The still (the logo): reduced motion, Save-Data, and anything that cannot play video |
 
-The rules behind it (from Mihak's site, which tested them on real devices, and current guidance):
+The rules behind it (from Mihak's site, which tested them on real devices):
 
-- **Full HD at most**: the guidance for a full-screen looping video. No 4K.
-- **HEVC first, H.264 second**, as two `<source>`s with exact `codecs`: Safari (iPhone, iPad, Mac) and hardware-HEVC Chrome or Edge take HEVC (smaller, 10-bit, no banding in the glow); every other browser takes H.264 High 4.1 within 3 Mbit/s, which every device decodes in hardware. **No AV1**: where the hardware has no AV1 decoder the browser decodes it in software, and the film lagged on Mihak.
-- **muted, playsinline, autoplay, no sound track**: what every mobile browser requires before it will start a video by itself.
-- **BT.709 tagged, fast start** (the index at the front), keyframe every 2 s.
-- **Byte ranges**: Safari plays video only from a server that answers `Range` requests with `206 Partial Content`. The old server did not; `server.js` now does.
+- **Sharp where the screen is**: a screen with more than Full HD's pixels on its long side takes the film drawn at its size; every other, Full HD.
+- **HEVC first, H.264 second**, as two `<source>`s with exact `codecs`. **No AV1**: where the hardware has no AV1 decoder the browser decodes it in software, and the film lagged on Mihak.
+- **muted, playsinline, autoplay, no sound track**; **BT.709 tagged, fast start**, a keyframe every 2 s.
+- **Byte ranges**: Safari plays video only from a server that answers `Range` with `206 Partial Content` (`server.js` does).
 - **Cached a year** and asked for by version (`?v=`): a new film takes a new `V` in `public/assets/film-early.js`.
-- **The film plays only when seen**: off screen or in a background tab it pauses.
-- **The frame follows the screen**, not a guess about the device: upright screen → tall, otherwise wide. Turning a phone switches to the other frame and goes straight to the loop.
-- **Preview**: `tools/site/preview.py OUT` makes a copy that runs from any folder (the shared preview page). It leaves out AVIF, which that host cannot review; the real site keeps it.
-- **Placement**: the film's ground is pure black like the page, so the script sets the frame at an exact size and place: the moon beside the words on a wide screen (right of them in English, left in Arabic), above them on an upright one, never on them.
-- **It starts with the page**: the script is written into the front page's `<head>`, so the film is asked for while the page is still arriving.
+- **The film plays only when seen**; **the frame follows the screen** (upright: tall); turning a phone goes straight to the loop.
+- **It starts with the page**: the script is written into the front page's `<head>`.
 
 ## 2. The website
 
@@ -101,7 +97,7 @@ The rules behind it (from Mihak's site, which tested them on real devices, and c
 
 ## 5. Next, once the site is live
 
-- Standalone versions of Thread with the logo end card (16:9 for presentations, 9:16 and 1:1 for social).
+- Standalone versions of the eclipse intro (16:9 for presentations, 9:16 and 1:1 for social).
 - Real photography or team section, once there is material: nothing invented in the meantime.
 - News or insights, when there is something to publish.
 
