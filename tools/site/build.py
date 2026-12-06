@@ -8,7 +8,7 @@ import pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PUB = ROOT / "public"
-V = "7"   # asset version: bump when site.css, site.js, ar.js or the film change (files are cached)
+V = "6"   # asset version: bump when site.css, site.js, ar.js or the film change (files are cached)
 
 
 def t(key, text, tag="span", cls="", attrs=""):
@@ -26,7 +26,7 @@ def header(page):
         f'<a href="{href}"{" aria-current=\"page\"" if page == k else ""} data-i18n="nav.{k}">{label}</a>' for k, href, label in NAV)
     return f'''<header class="bar" id="bar">
   <div class="in">
-    <a class="brand" href="/" aria-label="Arkan Labs, home">{MARK}<span class="word"><span class="wa">ARKAN</span><span class="wl">LABS</span></span></a>
+    <a class="brand" href="/" aria-label="Arkan Labs, home">{MARK}<span class="word">ARKAN <b>LABS</b></span></a>
     <nav class="links" id="links" aria-label="Main">
       {links}
       <button class="lang" id="lang" type="button" lang="ar">العربية</button>
@@ -41,7 +41,7 @@ FOOTER = f'''<footer class="foot">
   <div class="in">
     <div class="ftop">
       <div class="fbrand">
-        <a class="brand" href="/">{MARK}<span class="word"><span class="wa">ARKAN</span><span class="wl">LABS</span></span></a>
+        <a class="brand" href="/">{MARK}<span class="word">ARKAN <b>LABS</b></span></a>
         {t("ft.line", "Building the region's AI capabilities.", "p")}
       </div>
       <div class="fcols">

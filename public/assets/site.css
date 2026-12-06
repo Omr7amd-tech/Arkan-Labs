@@ -59,14 +59,10 @@ html[dir="rtl"] .go .arr { transform: scaleX(-1); }
 .bar { position: fixed; inset: 0 0 auto; z-index: 50; transition: background .4s, border-color .4s, backdrop-filter .4s; border-bottom: 1px solid transparent; }
 .bar.solid, .bar.open { background: rgba(0, 0, 0, .72); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); border-bottom-color: var(--line); }
 .bar .in { display: flex; align-items: center; justify-content: space-between; height: 72px; }
-/* the logo, as the founders chose it: the crescent, then ARKAN with LABS small beneath it. Proportions from the chosen
-   lockup, all in units of ARKAN's size (--a): LABS 0.32, ARKAN tracked 0.365em, LABS 0.82em, the crescent 2.8 high.
-   The logo never mirrors: on Arabic pages it reads the same. */
-.brand { --a: 17px; display: inline-flex; align-items: center; gap: 0; direction: ltr; }
-.brand .mk { width: calc(var(--a) * 3.75); height: calc(var(--a) * 3.75); margin-inline: calc(var(--a) * -.6) calc(var(--a) * .175); mix-blend-mode: screen; }
-.brand .word { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--disp); font-weight: 400; line-height: 1; white-space: nowrap; position: relative; top: calc(var(--a) * -.045); }
-.brand .wa { font-size: var(--a); letter-spacing: .365em; margin-inline-end: -.365em; color: var(--ink); }
-.brand .wl { font-size: calc(var(--a) * .32); letter-spacing: .82em; margin-inline-end: -.82em; color: var(--mute); margin-top: calc(var(--a) * .186); }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand .mk { width: 34px; height: 34px; mix-blend-mode: screen; }
+.brand .word { font: 400 13px/1 var(--disp); letter-spacing: .34em; white-space: nowrap; }
+.brand .word b { font-weight: 400; color: var(--mute); }
 .links { display: flex; align-items: center; gap: 30px; font-size: 15px; }
 .links > a:not(.pill) { color: var(--soft); transition: color .25s; position: relative; }
 .links > a:not(.pill):hover, .links > a:not(.pill)[aria-current="page"] { color: var(--ink); }
@@ -283,7 +279,6 @@ html[dir="rtl"] .pmark { justify-self: start; }
 /* ------------------------------------------------------------------ footer */
 .foot { border-top: 1px solid var(--line); padding: 72px 0 36px; background: #000; }
 .ftop { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr); gap: 40px; }
-.fbrand .brand { --a: 22px; }
 .fbrand p { color: var(--mute); margin-top: 18px; font-size: 15px; }
 .fcols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .fcols div { display: grid; gap: 10px; align-content: start; }
