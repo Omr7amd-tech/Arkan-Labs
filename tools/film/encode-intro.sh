@@ -1,14 +1,14 @@
 #!/bin/bash
 # The opening film for every device, as on Mihak's site, from the masters tools/film/intro.py draws:
-#   MASTERS/wide-intro, wide-loop (2880x1216) and tall-intro, tall-loop (1440x2560), PNG frames from 0001.
-# For each part (intro: plays once, 8 s; loop: seamless, 8 s, its first frame the intro's last):
+#   MASTERS/wide (2880x1216) and MASTERS/tall (1440x2560), PNG frames 0001-0240. It plays once (8 s), not a loop.
 #   wide-2880 and tall-1440: a screen with more than Full HD's pixels on its long side (a Retina Mac, a recent iPhone),
 #     H.264 within High Level 5.1; wide-1920 and tall-1080: every other screen, H.264 within High Level 4.1 and 3 Mbit/s;
 #   each in HEVC Main10 tagged hvc1 (Safari on iPhone, iPad and Mac; Chrome and Edge where the hardware decodes it) and
 #   H.264 (everything else, always in hardware). No AV1: where the hardware has no AV1 decoder it is decoded in software
 #   and lags. BT.709 tagged, no sound, the index at the front, a keyframe every 2 s.
-# The light versions of the loop, which Safari plays as an animated image when Low Power Mode refuses video, and the
-# still (the logo: the loop's first frame) for reduced motion and Save-Data, as AVIF, WebP and JPEG.
+# The light version, which Safari plays as an animated image when Low Power Mode refuses video (the page then puts the
+# still in its place, as an image would loop), and the still (the logo: the last frame) for reduced motion and
+# Save-Data, as AVIF, WebP and JPEG.
 # usage: tools/film/encode-intro.sh MASTERS [OUT=public/film]
 set -e
 IN=$1; OUT=${2:-$(dirname "$0")/../../public/film}
@@ -38,20 +38,12 @@ im.save(out + ".avif", quality=70); im.save(out + ".webp", quality=88, method=6)
 PY
   echo "still $2"
 }
-for p in intro loop; do
-  enc $IN/wide-$p eclipse-wide-2880-$p 2880 1216 5.1 6M
-  enc $IN/tall-$p eclipse-tall-1440-$p 1440 2560 5.1 6M
-  enc $IN/wide-$p eclipse-wide-1920-$p 1920 810 4.1 3M
-  enc $IN/tall-$p eclipse-tall-1080-$p 1080 1920 4.1 3M
-done
-# the light version is the intro and then the logo for 16 s (Safari loops an animated image: the eclipse comes back
-# every 24 s, not every 8)
-for s in wide tall; do
-  L=$(mktemp -d); n=0
-  for f in $IN/$s-intro/*.png $IN/$s-loop/*.png $IN/$s-loop/*.png; do n=$((n+1)); ln -s "$(realpath "$f")" "$L/$(printf %04d $n).png"; done
-  if [ $s = wide ]; then lite $L eclipse-wide-lite 1920 810; else lite $L eclipse-tall-lite 1080 1920; fi
-  rm -rf "$L"
-done
-still $IN/wide-loop/0001.png eclipse-wide
-still $IN/tall-loop/0001.png eclipse-tall
+enc $IN/wide eclipse-wide-2880-intro 2880 1216 5.1 6M
+enc $IN/tall eclipse-tall-1440-intro 1440 2560 5.1 6M
+enc $IN/wide eclipse-wide-1920-intro 1920 810 4.1 3M
+enc $IN/tall eclipse-tall-1080-intro 1080 1920 4.1 3M
+lite $IN/wide eclipse-wide-lite 1920 810
+lite $IN/tall eclipse-tall-lite 1080 1920
+still $IN/wide/0240.png eclipse-wide
+still $IN/tall/0240.png eclipse-tall
 ls -la "$OUT"

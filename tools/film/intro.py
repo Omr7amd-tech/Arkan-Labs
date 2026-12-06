@@ -1,25 +1,23 @@
 """Arkan Labs: the website's opening film. An eclipse rises into the crescent, the crescent takes its place, ARKAN LABS is
-revealed by a sweep of light, and it holds on the logo; then a seamless loop on the logo, where a soft light passes along
-the crescent. The mark is never redrawn: the light reveals the brand's own files (brand/arkan-mark.png for the crescent,
+revealed by a sweep of light, and it stops on the logo: it plays once, it is not a loop. The mark is never redrawn: the light reveals the brand's own files (brand/arkan-mark.png for the crescent,
 drawn at twice the logo's resolution, and brand/arkan-logo.png for the words, at the logo's own positions).
 
-  python3 tools/film/intro.py OUT_DIR --shape wide|tall --part intro|loop [--w W --h H] [--only F ...]
+  python3 tools/film/intro.py OUT_DIR --shape wide|tall [--w W --h H] [--only F ...]
 
   wide: 2880 x 1216 (computers, tablets lying down; the page covers the screen with it, so the logo stays inside the part
         every screen keeps: half the frame's width, which a 4:3 tablet still shows whole)
   tall: 1440 x 2560 (phones held upright; the logo across 72% of the width, which a 19.5:9 phone still shows whole)
 Frames are PNG, numbered from 0001; tools/film/encode.sh makes every version for the site from them.
 
-The intro (8 s): 0-2.4 a total eclipse, only a ring of light round the dark disc and a few faint stars; ~2.9 the light
+The film (8 s): 0-2.4 a total eclipse, only a ring of light round the dark disc and a few faint stars; ~2.9 the light
 breaks the lower left edge (the flare); 2.4-4.5 the shadow slides off up and to the right and the crescent fills in;
 4.2-4.8 the hairline on the dark side; 4.6-5.8 the crescent glides to its place; 5.85-7.2 ARKAN LABS; then the logo.
-The loop (8 s): the logo, still; once, a soft light passes along the crescent's lit rim, from horn to horn.
 """
 import os, math, argparse, random
 import numpy as np
 from PIL import Image
 
-ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--shape", default="wide"); ap.add_argument("--part", default="intro")
+ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--shape", default="wide")
 ap.add_argument("--w", type=int, default=0); ap.add_argument("--h", type=int, default=0); ap.add_argument("--fps", type=int, default=30)
 ap.add_argument("--only", type=int, nargs="*", default=None)
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
@@ -141,30 +139,9 @@ def intro(t):
     return screen(base, E)
 
 
-FINAL_MARK = place(MARK, FR / MR, FCX, FCY, MCX, MCY)
-FINAL = FINAL_MARK + TXT
-# the crescent's two horns, on its rim: the light of the loop runs along the lit rim from one to the other
-_x = (1 - SRAD ** 2 + SOFF ** 2) / (2 * SOFF); _h = math.sqrt(1 - _x * _x)
-_u = (math.cos(SANG), -math.sin(SANG)); _p = (math.sin(SANG), math.cos(SANG))
-TH0 = math.atan2(_x * _u[1] - _h * _p[1], _x * _u[0] - _h * _p[0])
-TH1 = math.atan2(_x * _u[1] + _h * _p[1], _x * _u[0] + _h * _p[0])
-SPAN = (TH0 - TH1) % (2 * math.pi)                                       # from the upper horn, round the left, to the lower
-
-
-def loop(t):
-    env = math.sin(math.pi * min(1, max(0, (t - 1.2) / 5.6))) ** 2       # once, in the middle; nothing at either end
-    if env <= 1e-4: return clamp(FINAL)
-    th = TH0 - SPAN * ease((t - 1.2) / 5.6)
-    ang = np.arctan2(yy - FCY, xx - FCX); d0 = np.hypot(xx - FCX, yy - FCY)
-    da = np.angle(np.exp(1j * (ang - th)))
-    glint = np.exp(-(da / 0.22) ** 2) * np.exp(-((d0 - 0.93 * FR) / (0.12 * FR)) ** 2)
-    E = (glint * FINAL_MARK.max(2) * 0.9 * env)[..., None] * ICE
-    return screen(FINAL, E)
-
-
 frames = a.only or range(1, N + 1)
 for fr in frames:
     t = (fr - 1) / FPS
-    out = intro(t) if a.part == "intro" else loop(t)
+    out = intro(t)
     Image.fromarray((clamp(out) * 255 + 0.5).astype(np.uint8)).save(os.path.join(a.out, f"{fr:04d}.png"))
-print(a.shape, a.part, FW, "x", FH, len(list(frames)), "frames; the light breaks at", round(T_BREAK, 2), "s")
+print(a.shape, FW, "x", FH, len(list(frames)), "frames; the light breaks at", round(T_BREAK, 2), "s")

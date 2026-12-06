@@ -1,5 +1,5 @@
-// The opening film, as on Mihak's site: an eclipse rises into the crescent and resolves into the logo (tools/film/intro.py),
-// then a seamless loop on the logo, a soft light passing along the crescent. Written into the front page's head
+// The opening film, delivered as on Mihak's site, but not a loop: an eclipse rises into the crescent and resolves into
+// the logo (tools/film/intro.py), plays once and stops on the logo, its last frame. Written into the front page's head
 // (tools/site/build.py), so the film is asked for while the page is still arriving.
 //   - The frame follows the screen: wide (2.37:1) for computers and tablets lying down, tall (9:16) for anything
 //     upright. The page covers the hero with it; the logo stays inside the part every screen keeps.
@@ -7,13 +7,14 @@
 //     iPhone) takes the film drawn at its size (2880 x 1216, 1440 x 2560); every other, Full HD (1920 x 810, 1080 x 1920).
 //   - The format follows the browser: HEVC first (Safari on iPhone, iPad and Mac, and Chrome or Edge where the hardware
 //     decodes it), then H.264 (everything else, always in hardware). No AV1: software decoding lags.
-//   - The intro plays each time the front page opens; after a phone is turned, the loop plays straight away.
+//   - It plays each time the front page opens and holds on its last frame, the logo; a turned phone shows the logo.
 //   - Reduced motion or Save-Data: the still (the logo), nothing else downloads.
-//   - Low Power Mode on an iPhone or iPad refuses video: Safari then animates a light MP4 given as an image.
+//   - Low Power Mode on an iPhone or iPad refuses video: Safari then plays a light MP4 given as an image, once (then
+//     the still: an image would loop).
 //   - Off screen or in a background tab, the film pauses.
 (function () {
   if (window.arkanFilm) return;
-  var DIR = "/film/", V = "3";
+  var DIR = "/film/", V = "4";
   // each file's codecs, as the encoder wrote them (ffprobe): HEVC Main10, then H.264 High
   var FILES = {
     wide: { hd: { name: "eclipse-wide-1920", hevc: "hvc1.2.4.L120.B0", h264: "avc1.640029" },
@@ -28,7 +29,7 @@
     var c = navigator.connection;
     return !!(c && c.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
-  // the intro plays every time the front page opens (it is the opening); only a turned phone goes straight to the loop
+  // the film plays every time the front page opens (it is the opening); only a turned phone goes straight to the logo
   var seen = false;
   // The opening: the film has the screen, nothing over it but the bar and, once the logo stands, the cue. The first
   // scroll, swipe, key or tap on the cue (site.js) moves the logo up to its place and builds the words under it.
@@ -41,13 +42,13 @@
     try { history.scrollRestoration = "manual"; } catch (e) { /* fine */ }
   }
 
-  function video(file, codecs, loop) {
+  function video(file, codecs) {
     var v = document.createElement("video");
     v.muted = true; v.defaultMuted = true; v.setAttribute("muted", "");
     v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
     v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
-    v.loop = !!loop; v.preload = loop ? "metadata" : "auto";
-    v.autoplay = !loop; if (!loop) v.setAttribute("autoplay", "");   // as on Mihak: the browser starts it once it is in the page
+    v.loop = false; v.preload = "auto";
+    v.autoplay = true; v.setAttribute("autoplay", "");   // as on Mihak: the browser starts it once it is in the page
     ["hevc", "h264"].forEach(function (k) {
       var s = document.createElement("source");
       s.src = url(file + "." + k + ".mp4"); s.type = 'video/mp4; codecs="' + codecs[k] + '"'; v.appendChild(s);
@@ -65,7 +66,7 @@
   }
 
   var box = document.createElement("div"); box.className = "filmbox";
-  var cur = null;        // { s, intro, loop, pic }
+  var cur = null;        // { s, intro, pic }
   var inView = true;
 
   // cb once the video's time moves, however long it takes to start (a phone on a slow connection)
@@ -75,52 +76,44 @@
     v.addEventListener("timeupdate", go);
     (function look() { if (done) return; go(); if (!done) requestAnimationFrame(look); })();
   }
-  // a video that does play after all takes over from the light version
-  function shown(st, v) { v.classList.add("on"); if (st.pic && st.pic.dataset.lite) st.pic.classList.remove("on"); }
-  function stuck(st) {
-    // the browser would not play it: Safari animates the light loop as an image; others keep the still until a tap
-    if (st.pic && st.pic.dataset.lite) return;
-    var p = still(st.s, true); p.dataset.lite = "1"; p.classList.add("on");
-    if (st.pic) box.replaceChild(p, st.pic); else box.appendChild(p);
-    st.pic = p;
+  // the logo: the film's last frame, as a still
+  function rest(st) {
+    if (st.pic.dataset.lite) { var p = still(st.s, false); box.replaceChild(p, st.pic); st.pic = p; }
+    st.pic.classList.add("on");
   }
-  function start(s, skipIntro) {
+  // a video that does play after all takes over from the light version
+  function shown(st) { st.intro.classList.add("on"); if (st.pic.dataset.lite) st.pic.classList.remove("on"); }
+  function stuck(st) {
+    // the browser would not play it: Safari plays the light version as an image, once, then the logo; other browsers
+    // keep the logo until a tap
+    if (st.pic.dataset.lite || st.done) return;
+    var p = still(st.s, true); p.dataset.lite = "1"; p.classList.add("on");
+    box.replaceChild(p, st.pic); st.pic = p;
+    setTimeout(function () { if (cur === st && st.pic === p && !st.intro.classList.contains("on")) rest(st); }, 8300);
+  }
+  function start(s, skip) {
     var f = FILES[s][sharp() ? "sharp" : "hd"];
-    var st = { s: s, intro: null, loop: null, pic: null };
+    var st = { s: s, intro: null, pic: null, done: false };
     box.className = "filmbox " + s;
     while (box.firstChild) box.removeChild(box.firstChild);
     st.pic = still(s, false); box.appendChild(st.pic);
-    if (quiet()) { st.pic.classList.add("on"); cur = st; place(); return; }
-    st.loop = video(f.name + "-loop", f, true); box.appendChild(st.loop);
-    var loopOn = function () {
-      st.loop.play().then(function () {
-        moving(st.loop, function () { shown(st, st.loop); if (st.intro) st.intro.classList.add("gone"); });
-      }, function () { stuck(st); });
-    };
-    if (!skipIntro) {
-      st.intro = video(f.name + "-intro", f, false); box.appendChild(st.intro);
-      st.intro.addEventListener("timeupdate", function () {
-        // the loop is asked for once the intro is well under way, so the two never compete at the start
-        if (st.intro.currentTime > 2 && st.loop.preload !== "auto") { st.loop.preload = "auto"; st.loop.load(); }
-      });
-      st.intro.addEventListener("ended", loopOn);
-      moving(st.intro, function () { shown(st, st.intro); });
-      // asked to play only once it is in the page (Safari on an iPhone refuses a video that is not); refused (Low Power
-      // Mode): the light version, until a tap
-      st.kick = function () { if (st.intro && !st.intro.ended) st.intro.play().catch(function () { stuck(st); }); };
-    } else {
-      st.pic.classList.add("on"); st.loop.preload = "auto"; st.kick = loopOn;
-    }
-    // a browser may refuse without saying so: a video with its data in hand that still does not move after 8 s counts as
-    // refused (a slow connection is not a refusal: it is waited for)
+    cur = st;
+    if (quiet() || skip) { rest(st); place(); st.kick = function () {}; return; }
+    st.intro = video(f.name + "-intro", f); box.appendChild(st.intro);
+    st.intro.addEventListener("ended", function () { st.done = true; rest(st); });   // it stops on the logo
+    moving(st.intro, function () { shown(st); });
+    // asked to play only once it is in the page (Safari on an iPhone refuses a video that is not); refused (Low Power
+    // Mode): the light version, until a tap
+    st.kick = function () { if (!st.done) st.intro.play().catch(function () { stuck(st); }); };
+    // a browser may refuse without saying so: a video with its data in hand that still does not move after 8 s
     setTimeout(function () {
-      var v = st.intro && !st.intro.ended ? st.intro : st.loop;
-      if (cur === st && inView && !document.hidden && v.readyState >= 3 && (v.paused || v.currentTime < 0.05)) stuck(st);
+      var v = st.intro;
+      if (cur === st && inView && !document.hidden && !st.done && v.readyState >= 3 && (v.paused || v.currentTime < 0.05)) stuck(st);
     }, 8000);
-    cur = st; place();
+    place();
     if (box.isConnected) st.kick();
   }
-  function active() { if (!cur) return null; return cur.intro && !cur.intro.ended && !cur.intro.classList.contains("gone") ? cur.intro : cur.loop; }
+  function active() { return cur && cur.intro && !cur.done ? cur.intro : null; }
   function show() {
     var v = active(); if (!v) return;
     if (inView && !document.hidden) v.play().catch(function () { /* the still stays */ }); else v.pause();
@@ -149,7 +142,7 @@
     t = setTimeout(function () { if (cur && shape() !== cur.s) start(shape(), true); else place(); }, 200);
   }
   ["pointerup", "touchend", "keydown"].forEach(function (e) {
-    window.addEventListener(e, function () { var v = active(); if (v && v.paused && inView) v.play().then(function () { moving(v, function () { if (cur) shown(cur, v); }); }, function () {}); }, { passive: true });
+    window.addEventListener(e, function () { var v = active(); if (v && v.paused && inView) v.play().then(function () { moving(v, function () { if (cur && cur.intro === v) shown(cur); }); }, function () {}); }, { passive: true });
   });
   window.arkanFilm = { place: place };
 
