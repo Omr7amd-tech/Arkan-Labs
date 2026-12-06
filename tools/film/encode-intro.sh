@@ -44,8 +44,14 @@ for p in intro loop; do
   enc $IN/wide-$p eclipse-wide-1920-$p 1920 810 4.1 3M
   enc $IN/tall-$p eclipse-tall-1080-$p 1080 1920 4.1 3M
 done
-lite $IN/wide-loop eclipse-wide-lite 1920 810
-lite $IN/tall-loop eclipse-tall-lite 1080 1920
+# the light version is the intro and then the logo for 16 s (Safari loops an animated image: the eclipse comes back
+# every 24 s, not every 8)
+for s in wide tall; do
+  L=$(mktemp -d); n=0
+  for f in $IN/$s-intro/*.png $IN/$s-loop/*.png $IN/$s-loop/*.png; do n=$((n+1)); ln -s "$(realpath "$f")" "$L/$(printf %04d $n).png"; done
+  if [ $s = wide ]; then lite $L eclipse-wide-lite 1920 810; else lite $L eclipse-tall-lite 1080 1920; fi
+  rm -rf "$L"
+done
 still $IN/wide-loop/0001.png eclipse-wide
 still $IN/tall-loop/0001.png eclipse-tall
 ls -la "$OUT"

@@ -12,13 +12,13 @@
 //     iPhone) takes the film drawn at its size (2880 x 1216, 1440 x 2560); every other, Full HD (1920 x 810, 1080 x 1920).
 //   - The format follows the browser: HEVC first (Safari on iPhone, iPad and Mac, and Chrome or Edge where the hardware
 //     decodes it), then H.264 (everything else, always in hardware). No AV1: software decoding lags.
-//   - The intro plays once a visit; afterwards, and after a phone is turned, the loop plays straight away.
+//   - The intro plays each time the front page opens; after a phone is turned, the loop plays straight away.
 //   - Reduced motion or Save-Data: the still (the logo), nothing else downloads.
 //   - Low Power Mode on an iPhone or iPad refuses video: Safari then animates a light MP4 given as an image.
 //   - Off screen or in a background tab, the film pauses.
 (function () {
   if (window.arkanFilm) return;
-  var DIR = "/film/", V = "2";
+  var DIR = "/film/", V = "3";
   // each file's codecs, as the encoder wrote them (ffprobe): HEVC Main10, then H.264 High
   var FILES = {
     wide: { hd: { name: "eclipse-wide-1920", hevc: "hvc1.2.4.L120.B0", h264: "avc1.640029" },
@@ -33,8 +33,8 @@
     var c = navigator.connection;
     return !!(c && c.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
+  // the intro plays every time the front page opens (it is the opening); only a turned phone goes straight to the loop
   var seen = false;
-  try { seen = sessionStorage.getItem("arkan-intro") === "1"; } catch (e) { /* storage off */ }
   // The opening: the film has the screen, nothing over it but the bar and, once the logo stands, the cue. The first
   // scroll, swipe, key or tap on the cue (site.js) moves the logo up to its place and builds the words under it.
   // Reduced motion, Save-Data, or a link into the page: no opening.
@@ -42,7 +42,7 @@
   if (quiet()) root.classList.add("quiet");
   else if (!location.hash) {
     root.classList.add("opening");
-    root.style.setProperty("--cue", seen ? "1.2s" : "6.6s");
+    root.style.setProperty("--cue", "6.6s");
     try { history.scrollRestoration = "manual"; } catch (e) { /* fine */ }
   }
 
@@ -72,13 +72,15 @@
   var cur = null;        // { s, intro, loop, pic }
   var inView = true;
 
+  // cb once the video's time moves, however long it takes to start (a phone on a slow connection)
   function moving(v, cb) {
-    var t0 = v.currentTime, n = 0;
-    (function look() {
-      if (v.currentTime > t0 + 0.04) return cb();
-      if (++n < 240 && !v.paused) requestAnimationFrame(look);
-    })();
+    var t0 = v.currentTime, done = false;
+    var go = function () { if (done || v.currentTime <= t0 + 0.04) return; done = true; v.removeEventListener("timeupdate", go); cb(); };
+    v.addEventListener("timeupdate", go);
+    (function look() { if (done) return; go(); if (!done) requestAnimationFrame(look); })();
   }
+  // a video that does play after all takes over from the light version
+  function shown(st, v) { v.classList.add("on"); if (st.pic && st.pic.dataset.lite) st.pic.classList.remove("on"); }
   function stuck(st) {
     // the browser would not play it: Safari animates the light loop as an image; others keep the still until a tap
     if (st.pic && st.pic.dataset.lite) return;
@@ -96,7 +98,7 @@
     st.loop = video(f.name + "-loop", f, true); box.appendChild(st.loop);
     var loopOn = function () {
       st.loop.play().then(function () {
-        moving(st.loop, function () { st.loop.classList.add("on"); if (st.intro) st.intro.classList.add("gone"); });
+        moving(st.loop, function () { shown(st, st.loop); if (st.intro) st.intro.classList.add("gone"); });
       }, function () { stuck(st); });
     };
     if (!skipIntro) {
@@ -105,20 +107,18 @@
         // the loop is asked for once the intro is well under way, so the two never compete at the start
         if (st.intro.currentTime > 2 && st.loop.preload !== "auto") { st.loop.preload = "auto"; st.loop.load(); }
       });
-      st.intro.addEventListener("ended", function () {
-        try { sessionStorage.setItem("arkan-intro", "1"); } catch (e) { /* fine */ }
-        loopOn();
-      });
-      st.intro.play().then(function () { moving(st.intro, function () { st.intro.classList.add("on"); }); },
-        function () { st.intro.remove(); st.intro = null; st.loop.preload = "auto"; st.pic.classList.add("on"); loopOn(); });
+      st.intro.addEventListener("ended", loopOn);
+      moving(st.intro, function () { shown(st, st.intro); });
+      st.intro.play().catch(function () { stuck(st); });   // refused (Low Power Mode): the light version, until a tap
     } else {
       st.pic.classList.add("on"); st.loop.preload = "auto"; loopOn();
     }
-    // a browser may refuse without saying so: nothing moving after 3 s counts as refused
+    // a browser may refuse without saying so: a video with its data in hand that still does not move after 8 s counts as
+    // refused (a slow connection is not a refusal: it is waited for)
     setTimeout(function () {
       var v = st.intro && !st.intro.ended ? st.intro : st.loop;
-      if (cur === st && inView && !document.hidden && (v.paused || v.currentTime < 0.05) && !(st.intro && st.intro.ended)) stuck(st);
-    }, 3000);
+      if (cur === st && inView && !document.hidden && v.readyState >= 3 && (v.paused || v.currentTime < 0.05)) stuck(st);
+    }, 8000);
     cur = st; place();
   }
   function active() { if (!cur) return null; return cur.intro && !cur.intro.ended && !cur.intro.classList.contains("gone") ? cur.intro : cur.loop; }
@@ -150,7 +150,7 @@
     t = setTimeout(function () { if (cur && shape() !== cur.s) start(shape(), true); else place(); }, 200);
   }
   ["pointerup", "touchend", "keydown"].forEach(function (e) {
-    window.addEventListener(e, function () { var v = active(); if (v && v.paused && inView) v.play().then(function () { if (cur && cur.pic && cur.pic.dataset.lite) { cur.pic.classList.remove("on"); } v.classList.add("on"); }, function () {}); }, { passive: true });
+    window.addEventListener(e, function () { var v = active(); if (v && v.paused && inView) v.play().then(function () { moving(v, function () { if (cur) shown(cur, v); }); }, function () {}); }, { passive: true });
   });
   window.arkanFilm = { place: place };
 
