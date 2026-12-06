@@ -47,6 +47,7 @@
     v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
     v.disablePictureInPicture = true; v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
     v.loop = !!loop; v.preload = loop ? "metadata" : "auto";
+    v.autoplay = !loop; if (!loop) v.setAttribute("autoplay", "");   // as on Mihak: the browser starts it once it is in the page
     ["hevc", "h264"].forEach(function (k) {
       var s = document.createElement("source");
       s.src = url(file + "." + k + ".mp4"); s.type = 'video/mp4; codecs="' + codecs[k] + '"'; v.appendChild(s);
@@ -104,9 +105,11 @@
       });
       st.intro.addEventListener("ended", loopOn);
       moving(st.intro, function () { shown(st, st.intro); });
-      st.intro.play().catch(function () { stuck(st); });   // refused (Low Power Mode): the light version, until a tap
+      // asked to play only once it is in the page (Safari on an iPhone refuses a video that is not); refused (Low Power
+      // Mode): the light version, until a tap
+      st.kick = function () { if (st.intro && !st.intro.ended) st.intro.play().catch(function () { stuck(st); }); };
     } else {
-      st.pic.classList.add("on"); st.loop.preload = "auto"; loopOn();
+      st.pic.classList.add("on"); st.loop.preload = "auto"; st.kick = loopOn;
     }
     // a browser may refuse without saying so: a video with its data in hand that still does not move after 8 s counts as
     // refused (a slow connection is not a refusal: it is waited for)
@@ -115,6 +118,7 @@
       if (cur === st && inView && !document.hidden && v.readyState >= 3 && (v.paused || v.currentTime < 0.05)) stuck(st);
     }, 8000);
     cur = st; place();
+    if (box.isConnected) st.kick();
   }
   function active() { if (!cur) return null; return cur.intro && !cur.intro.ended && !cur.intro.classList.contains("gone") ? cur.intro : cur.loop; }
   function show() {
@@ -154,6 +158,7 @@
     var host = document.getElementById("film");
     if (!host) return false;
     host.appendChild(box);
+    if (cur && cur.kick) cur.kick();
     if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { inView = e[0].isIntersecting; show(); }).observe(host);
     document.addEventListener("visibilitychange", show);
     window.addEventListener("resize", resized); window.addEventListener("orientationchange", resized);
