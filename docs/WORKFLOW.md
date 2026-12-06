@@ -1,12 +1,12 @@
 # Arkan Labs website and film: the workflow
 
-Status as of 4 December 2026. Nothing is pushed or deployed: that waits for the founders' go.
+Status as of 6 December 2026. Work continues on `claude/chat-session-s8rpc7` (from `claude/sleepy-babbage-aocoaa`); not deployed: that waits for the founders' go.
 
 ## 0. What is decided
 
 | Area | Decision |
 |---|---|
-| Brand | The woven crescent (the Gather version) on obsidian black; ARKAN LABS in Michroma, on one line beside the mark. The name is never translated, on Arabic pages too. Reference: `brand/index.html`. |
+| Brand | The woven crescent (the Gather version) on obsidian black; the logo the founders chose (6 Dec 2026): the crescent, then ARKAN in Michroma with LABS small beneath it in mute (horizontal); the crescent above ARKAN and LABS (stacked). The site's header and footer and every logo file follow it (`tools/brand/render.js` makes the files). The name is never translated, on Arabic pages too. Reference: `brand/index.html`. |
 | Mihak, Ameen AI | They have their own design references. On the Arkan site they appear only as members of the ecosystem, with their own pictures and links, never inside the Arkan logo or film. |
 | Film | **Thread**: the hairline closes the circle, the nine rim threads are laid one after another, then the face is filled ring by ring. It builds in order and in place; the black middle of the crescent is never lit. |
 | Film on the site | As on Mihak's site: it opens the front page full screen and starts with the page. It plays the build once a visit, then rests in a seamless loop (a soft current breathing once round the lit rim). |

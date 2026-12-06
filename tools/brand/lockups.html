@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- The Arkan Labs logo files, as the founders chose them (6 December 2026): the crescent, then ARKAN with LABS small
+     beneath it (horizontal), and the crescent above ARKAN and LABS (stacked). Rendered by render.js; the horizontal
+     proportions are the site's own (public/assets/site.css, .brand). Units: --a is ARKAN's font size. -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../../public/assets/site.css">
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  body { display: grid; place-items: center; width: 100vw; height: 100vh; }
+  .brand .mk { mix-blend-mode: normal; }
+  .wordonly .mk { display: none; }
+  .wordonly .word { top: 0; }
+  /* stacked: from the chosen image. The crescent 5.6 high (lit), ARKAN 2.0 below it, LABS 0.35 and 0.59 below ARKAN */
+  .stack { --a: 100px; display: flex; flex-direction: column; align-items: center; font-family: Michroma, sans-serif; line-height: 1; }
+  .stack img { width: calc(var(--a) * 7.65); height: calc(var(--a) * 7.65); margin: calc(var(--a) * -.9) 0 calc(var(--a) * .53); }
+  .stack .wa { font-size: var(--a); letter-spacing: .25em; margin-inline-end: -.25em; color: #ECEFF4; }
+  .stack .wl { font-size: calc(var(--a) * .35); letter-spacing: .75em; margin-inline-end: -.75em; color: #96A0B2; margin-top: calc(var(--a) * .42); }
+</style></head>
+<body></body>
+<script>
+  const q = new URLSearchParams(location.search), kind = q.get("kind"), a = q.get("a") + "px";
+  const mark = '<img class="mk" src="../../brand/arkan-mark.png" alt="">';
+  const word = '<span class="word"><span class="wa">ARKAN</span><span class="wl">LABS</span></span>';
+  document.body.innerHTML = kind === "stacked"
+    ? `<div class="stack" style="--a:${a}">${mark.replace(' class="mk"', '')}<span class="wa">ARKAN</span><span class="wl">LABS</span></div>`
+    : `<span class="brand ${kind === "word" ? "wordonly" : ""}" style="--a:${a}">${mark}${word}</span>`;
+</script></html>
