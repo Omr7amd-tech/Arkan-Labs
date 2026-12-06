@@ -42,11 +42,11 @@ FOOTER = f'''<footer class="foot">
     <div class="ftop">
       <div class="fbrand">
         <a class="brand" href="/">{MARK}<span class="word">ARKAN <b>LABS</b></span></a>
-        {t("ft.line", "Building the region's AI capabilities.", "p")}
+        {t("ft.line", "Advancing the region's frontier capabilities.", "p")}
       </div>
       <div class="fcols">
         <div>{t("ft.co", "Company", "small")}<a href="/about" data-i18n="nav.about">About</a><a href="/approach" data-i18n="nav.approach">Approach</a><a href="/contact?door=join" data-i18n="ft.join">Careers</a></div>
-        <div>{t("ft.eco", "Ecosystem", "small")}<a href="/ecosystem#mihak">Mihak</a><a href="/ecosystem#ameen">Ameen AI</a><a href="/ecosystem#open" data-i18n="ft.open">Open sites</a></div>
+        <div>{t("ft.eco", "Ecosystem", "small")}<a href="/ecosystem#mihak">Mihak</a><a href="/ecosystem#ameen">Ameen AI</a><a href="/ecosystem#open" data-i18n="ft.open">Open frontiers</a></div>
         <div>{t("ft.ct", "Contact", "small")}<a href="/contact?door=partner" data-i18n="ct.d1">Partner with us</a><a href="/contact?door=invest" data-i18n="ct.d2">Invest</a><a href="/contact?door=join" data-i18n="ct.d3">Join the team</a></div>
       </div>
     </div>
@@ -114,9 +114,9 @@ def pagehero(prefix, chip, h, p, extra=""):
 </section>'''
 
 
-STEPS = [("Partner", "An institution brings a problem it has today, and the people who know it best."),
-         ("Build", "We build with those people, under their law, in Arabic and English, on their real records."),
-         ("Prove", "It runs on live work and is measured against the partner's own results, not a demonstration."),
+STEPS = [("Partner", "A leading institution brings a problem that matters, and the people who know it best."),
+         ("Build", "We build at the frontier with those people, on their real work, under their rules."),
+         ("Prove", "It runs on live work and is measured against the partner's own results. No demonstrations."),
          ("Scale", "Once proven, it is opened to institutions across the UAE and the GCC.")]
 
 
@@ -125,10 +125,10 @@ def steps():
     return f'<ol class="steps"><span class="line" aria-hidden="true"></span>{li}</ol>'
 
 
-RULES = [("Built in the region", "Hosted, governed and run where the partner's rules require. Its records stay under its control."),
-         ("Arabic and English, from the first line", "Both languages are designed in from the start, not translated at the end."),
-         ("Every answer shows its proof", "A finding comes with the evidence behind it, so anyone who answers for it can check it."),
-         ("People decide", "Our systems read, check and work things out. The institution's own people make the call.")]
+RULES = [("Sovereign by design", "Hosted, governed and run where our partners' rules require. Their data stays under their control."),
+         ("In production, not on paper", "We ship systems that run on live work, not research that stays in a lab."),
+         ("Evidence behind every answer", "Every finding carries the evidence behind it, so whoever answers for it can check it."),
+         ("People decide", "Our systems do the reading, checking and calculating. The decision stays with the people who answer for it.")]
 
 
 def rules():
@@ -166,7 +166,7 @@ CTA = f'''<section class="cta">
   <div class="in">
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="1"/></svg></div>
     {t("cta.h", "Bring us the problem that matters most.", "h2")}
-    {t("cta.p", "A few lines are enough. We read every message, in Arabic or English.", "p")}
+    {t("cta.p", "A few lines are enough. We read every message.", "p")}
     <div class="row"><a class="pill lg" href="/contact" data-i18n="cta.go">Start a conversation</a></div>
   </div>
 </section>'''
@@ -176,9 +176,9 @@ HOME = f'''<section class="hero" id="top" aria-label="Arkan Labs">
   <div class="film" id="film" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
   <div class="in htext">
-    {t("hero.h", "Building the region's AI capabilities.", "h1")}
-    {t("hero.p", "Made here, with the institutions that run the region. Proven in their real work, then opened to everyone who needs them.", "p", "lead")}
-    <div class="row"><a class="pill lg" href="/contact" data-i18n="hero.cta">Start a conversation</a><a class="ghost lg" href="/ecosystem" data-i18n="hero.more">See what we build</a></div>
+    {t("hero.h", "Advancing the region's frontier capabilities.", "h1")}
+    {t("hero.p", "An applied AI lab in the Dubai International Financial Centre. We build frontier systems with the institutions that run the region, prove them in their most demanding work, and scale them across it.", "p", "lead")}
+    <div class="row"><a class="pill lg" href="/contact" data-i18n="hero.cta">Partner with us</a><a class="ghost lg" href="/ecosystem" data-i18n="hero.more">See what we build</a></div>
   </div>
   <a class="cue" href="#why" aria-label="Scroll"><span></span></a>
 </section>
@@ -186,39 +186,39 @@ HOME = f'''<section class="hero" id="top" aria-label="Arkan Labs">
 <section class="sec why" id="why">
   <div class="in split">
     {label("why.chip", "Why we exist")}
-    <div>{t("why.h", "Capability is built, not imported.", "h2", "big")}
-    {t("why.p", "The region's hardest work, in ministries, regulators and the companies that build it, needs systems that read Arabic and English, follow its law, and are trusted by the people who answer for the result.", "p", "lead")}</div>
+    <div>{t("why.h", "The frontier is built, not imported.", "h2", "big")}
+    {t("why.p", "The region is building at a pace few places match. Its institutions should run on systems built at the frontier, built here and owned here, not adapted from elsewhere years later.", "p", "lead")}</div>
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    {head("do", "What we do", "One house for the region's AI capabilities.", "Each capability is built with the institution that uses it, proven in its own work, and keeps its own name. Arkan Labs builds, partners and runs them.")}
+    {head("do", "What we do", "An applied AI lab for the region's frontier.", "Arkan Labs builds AI systems at the edge of what is possible and takes them into production with the institutions that need them most. Each capability keeps its own name; Arkan Labs builds, backs and runs them.")}
     <div class="tri">
-      <a class="tile" href="/ecosystem"><span class="num">01</span>{t("do.1.h", "The ecosystem", "h3")}{t("do.1.p", "Mihak and Ameen AI stand today. More are rising, each waiting for its founding partner.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
-      <a class="tile" href="/approach"><span class="num">02</span>{t("do.2.h", "How we build", "h3")}{t("do.2.p", "One partner and one real problem. Built with its people, proven on live work, then opened to the region.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
-      <a class="tile" href="/about"><span class="num">03</span>{t("do.3.h", "Who we are", "h3")}{t("do.3.p", "A company in the Dubai International Financial Centre, named for the pillars a thing stands on.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/ecosystem"><span class="num">01</span>{t("do.1.h", "The ecosystem", "h3")}{t("do.1.p", "Mihak and Ameen AI are live today. Four more frontiers are open, each waiting for its founding partner.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/approach"><span class="num">02</span>{t("do.2.h", "How we build", "h3")}{t("do.2.p", "One partner, one hard problem. Built at the frontier, proven on live work, then scaled across the region.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/about"><span class="num">03</span>{t("do.3.h", "Who we are", "h3")}{t("do.3.p", "An applied AI lab in the Dubai International Financial Centre, named for the pillars a thing stands on.", "p")}<span class="more" data-i18n="do.go">Read more</span></a>
     </div>
   </div>
 </section>
 
 <section class="sec deep">
   <div class="in">
-    {head("eco", "The ecosystem", "Two capabilities stand. More are rising.")}
+    {head("eco", "The ecosystem", "Two capabilities live. More frontiers open.")}
     <div class="prods">{product(**MIHAK, full=False)}{product(**AMEEN, full=False)}</div>
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    {head("ap", "How we build", "Every capability starts with one partner and one real problem.")}
+    {head("ap", "How we build", "Every capability starts with one partner and one hard problem.")}
     {steps()}
   </div>
 </section>
 
 <section class="sec deep">
   <div class="in">
-    {head("pr", "What we stand on", "Four rules under everything we build.")}
+    {head("pr", "Our principles", "Four principles under everything we build.")}
     {rules()}
   </div>
 </section>
@@ -226,20 +226,20 @@ HOME = f'''<section class="hero" id="top" aria-label="Arkan Labs">
 
 # ------------------------------------------------------------------------------------------------ about
 ABOUT = pagehero("abh", "About Arkan Labs", "Arkān: the pillars.",
-                 "In Arabic, the arkān of a thing are what it stands on: take one away and it falls. We chose the name as a standard to hold ourselves to. Everything we build should become one of those, a system an institution can no longer imagine working without.") + f'''
+                 "In Arabic, the arkān of a thing are what it stands on. We hold ourselves to that standard: every capability we build should become one the region's institutions cannot do without.") + f'''
 <section class="sec">
   <div class="in mv">
-    <div class="mvc">{label("ab.m", "Mission")}{t("ab.m.p", "We build AI capabilities with the institutions that run the region: made here, proven in real work, then opened to everyone who needs them.", "p", "big")}</div>
-    <div class="mvc">{label("ab.v", "Vision")}{t("ab.v.p", "A region that builds its own intelligence.", "p", "big")}</div>
+    <div class="mvc">{label("ab.m", "Mission")}{t("ab.m.p", "To advance the region's frontier capabilities: built here, proven in the most demanding work, and scaled across the region.", "p", "big")}</div>
+    <div class="mvc">{label("ab.v", "Vision")}{t("ab.v.p", "A region that leads at the frontier.", "p", "big")}</div>
   </div>
 </section>
 
 <section class="sec deep">
   <div class="in split">
     {label("st.chip", "Our story")}
-    <div>{t("st.h", "Capability is built, not imported.", "h2", "big")}
-    {t("st.p1", "The region's institutions carry some of its hardest work: large contracts, cases that run for years, records in two languages and under the region's own law. The tools to help were mostly made somewhere else, for someone else's work.", "p", "lead")}
-    {t("st.p2", "Arkan Labs was founded to build them here instead, with the people who do the work, on their real records, and to stay with each capability long after it goes live.", "p", "lead")}</div>
+    <div>{t("st.h", "The frontier is built, not imported.", "h2", "big")}
+    {t("st.p1", "The region's institutions carry some of its most demanding work: major contracts, complex disputes, the systems that run a country. The most advanced tools for that work were built elsewhere, for someone else's.", "p", "lead")}
+    {t("st.p2", "Arkan Labs was founded to build them here, at the frontier, with the people who do the work, and to stay with each capability long after it goes live.", "p", "lead")}</div>
   </div>
 </section>
 
@@ -263,31 +263,31 @@ ABOUT = pagehero("abh", "About Arkan Labs", "Arkān: the pillars.",
 
 <section class="sec">
   <div class="in two">
-    <div class="panel">{label("wh.chip", "Where we are")}{t("wh.h", "Dubai International Financial Centre.", "h3")}{t("wh.p", "Based in the DIFC. Working across the UAE and the GCC, in Arabic and English.", "p")}</div>
-    <div class="panel">{label("jn.chip", "Careers")}{t("jn.h", "Build the region's capabilities with us.", "h3")}{t("jn.p", "We look for engineers, designers and specialists who want their work to run in production, under real law, for institutions that answer for the result.", "p")}<a class="go" href="/contact?door=join"><span data-i18n="jn.go">Tell us about yourself</span> <span aria-hidden="true" class="arr">→</span></a></div>
+    <div class="panel">{label("wh.chip", "Where we are")}{t("wh.h", "Dubai International Financial Centre.", "h3")}{t("wh.p", "Based in the DIFC. Working across the UAE and the GCC.", "p")}</div>
+    <div class="panel">{label("jn.chip", "Careers")}{t("jn.h", "Build the frontier with us.", "h3")}{t("jn.p", "We look for engineers, researchers and specialists who want their work at the frontier and in production, for institutions that answer for the result.", "p")}<a class="go" href="/contact?door=join"><span data-i18n="jn.go">Tell us about yourself</span> <span aria-hidden="true" class="arr">→</span></a></div>
   </div>
 </section>
 {CTA}'''
 
 # ------------------------------------------------------------------------------------------------ ecosystem
 SITES = ["Government services", "Financial services", "Health", "Energy and utilities"]
-ECO = pagehero("ech", "The ecosystem", "Two capabilities stand. More are rising.",
-               "Arkan Labs brings the region's AI capabilities into one house. Each is built with the institutions that use it, proven in their own work, and keeps its own name.") + f'''
+ECO = pagehero("ech", "The ecosystem", "Two capabilities live. More frontiers open.",
+               "Arkan Labs brings the region's frontier capabilities into one house. Each is built with the institution that uses it, proven in its work, and keeps its own name.") + f'''
 <section class="sec">
   <div class="in prods full">{product(**MIHAK)}{product(**AMEEN)}</div>
 </section>
 
 <section class="sec deep" id="open">
   <div class="in">
-    {head("open", "Open sites", "Where the next pillars will stand.", "Each waits for the institution that will raise it with us, and be the first to use it.")}
+    {head("open", "Open frontiers", "Where the next capabilities will be built.", "Each waits for the institution that will build it with us and be the first to run it.")}
     <div class="sites">{"".join(f'<div class="site"><span class="arc" aria-hidden="true"></span>{t(f"open.{i}", s, "b")}{t("open.seek", "Seeking its founding partner")}</div>' for i, s in enumerate(SITES, 1))}</div>
-    <div class="row"><a class="pill" href="/contact?door=partner" data-i18n="open.go">Raise the next pillar with us</a></div>
+    <div class="row"><a class="pill" href="/contact?door=partner" data-i18n="open.go">Build the next one with us</a></div>
   </div>
 </section>
 {CTA}'''
 
 # ------------------------------------------------------------------------------------------------ approach
-APPROACH = pagehero("aph", "How we build", "Every capability starts with one partner and one real problem.",
+APPROACH = pagehero("aph", "How we build", "Every capability starts with one partner and one hard problem.",
                     "Nothing is built on speculation. A capability earns its place in one institution's work before it is offered to anyone else.") + f'''
 <section class="sec">
   <div class="in">
@@ -305,12 +305,12 @@ APPROACH = pagehero("aph", "How we build", "Every capability starts with one par
 
 <section class="sec">
   <div class="in">
-    {head("pa", "Who we work with", "The institutions that run the region, public and private.", "Both sides share the same problems: too much to read, too much to check, too few hands.")}
+    {head("pa", "Who we work with", "The institutions that run the region, public and private.", "Both face the same pressure: more to read, check and decide than people alone can carry.")}
     <div class="two">
       <div class="panel">{t("pa.1.h", "Public sector", "h3")}{t("pa.1.p", "Ministries, authorities, regulators and government companies.", "p", "who")}<div class="k">{t("pa.bring", "What you bring", "small")}{t("pa.1.b", "A problem your teams carry today, the people who know it, and access to the real work.", "p")}</div></div>
       <div class="panel">{t("pa.2.h", "Private sector", "h3")}{t("pa.2.p", "Banks and insurers, developers and contractors, law firms, operators and the region's large enterprises.", "p", "who")}<div class="k">{t("pa.bring", "What you bring", "small")}{t("pa.2.b", "A problem that costs you today, its owner, and the will to see it solved for others too.", "p")}</div></div>
     </div>
-    <div class="we">{t("pa.we", "What we bring", "small")}{t("pa.we.p", "The engineering team, the product, and the commitment to run it in production, not to hand over a report.", "p")}</div>
+    <div class="we">{t("pa.we", "What we bring", "small")}{t("pa.we.p", "The engineering team, the systems, and the commitment to run them in production, not to hand over a report.", "p")}</div>
   </div>
 </section>
 {CTA}'''
@@ -321,7 +321,7 @@ CONTACT = f'''<section class="phero contact">
     <div class="ptext">
       {label("ct.chip", "Contact")}
       {t("ct.h", "Bring us the problem that matters most.", "h1")}
-      {t("ct.p", "A few lines are enough. We read every message, in Arabic or English.", "p", "lead")}
+      {t("ct.p", "A few lines are enough. We read every message.", "p", "lead")}
       <dl class="facts">
         <div>{t("ct.w", "Where", "dt")}{t("ct.w.p", "Dubai International Financial Centre, Dubai", "dd")}</div>
         <div>{t("ct.l", "Languages", "dt")}{t("ct.l.p", "Arabic and English", "dd")}</div>
@@ -355,11 +355,11 @@ NOTFOUND = f'''<section class="phero nf">
 </section>'''
 
 PAGES = [
-    ("index", "home", "Arkan Labs · Building the region's AI capabilities",
-     "Arkan Labs builds the region's AI capabilities with the institutions that run it: made here, proven in real work, then opened to everyone who needs them.", HOME, True),
+    ("index", "home", "Arkan Labs · Advancing the region's frontier capabilities",
+     "Arkan Labs is an applied AI lab in the Dubai International Financial Centre, advancing the region's frontier capabilities with the institutions that run it.", HOME, True),
     ("about", "about", "About · Arkan Labs", "Arkān: the pillars. Our mission, our vision, what we stand on, and where we are.", ABOUT, False),
-    ("ecosystem", "eco", "Ecosystem · Arkan Labs", "Mihak and Ameen AI stand today. More capabilities are rising, each waiting for its founding partner.", ECO, False),
-    ("approach", "approach", "How we build · Arkan Labs", "Every capability starts with one partner and one real problem: partner, build, prove, scale.", APPROACH, False),
+    ("ecosystem", "eco", "Ecosystem · Arkan Labs", "Mihak and Ameen AI are live today. More frontiers are open, each waiting for its founding partner.", ECO, False),
+    ("approach", "approach", "How we build · Arkan Labs", "Every capability starts with one partner and one hard problem: partner, build, prove, scale.", APPROACH, False),
     ("404", "nf", "Not found · Arkan Labs", "This page does not exist.", NOTFOUND, False),
     ("contact", "contact", "Contact · Arkan Labs", "Bring us the problem that matters most. Partner with us, invest, or join the team.", CONTACT, False),
 ]

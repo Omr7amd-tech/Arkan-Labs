@@ -29,8 +29,9 @@
     var c = navigator.connection;
     return !!(c && c.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
-  // the film plays every time the front page opens (it is the opening); only a turned phone goes straight to the logo
-  var seen = false;
+  // the film plays every time the front page opens (it is the opening); a link into the page (no opening) and a turned
+  // phone show the logo
+  var seen = !!location.hash;
   // The opening: the film has the screen, nothing over it but the bar and, once the logo stands, the cue. The first
   // scroll, swipe, key or tap on the cue (site.js) moves the logo up to its place and builds the words under it.
   // Reduced motion, Save-Data, or a link into the page: no opening.

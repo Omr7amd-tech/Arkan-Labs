@@ -34,8 +34,9 @@
     var c = navigator.connection;
     return !!(c && c.saveData) || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   };
-  // the film plays every time the front page opens (it is the opening); only a turned phone goes straight to the logo
-  var seen = false;
+  // the film plays every time the front page opens (it is the opening); a link into the page (no opening) and a turned
+  // phone show the logo
+  var seen = !!location.hash;
   // The opening: the film has the screen, nothing over it but the bar and, once the logo stands, the cue. The first
   // scroll, swipe, key or tap on the cue (site.js) moves the logo up to its place and builds the words under it.
   // Reduced motion, Save-Data, or a link into the page: no opening.
@@ -172,10 +173,10 @@
   }
 })();
 </script>
-<title>Arkan Labs · Building the region&#x27;s AI capabilities</title>
-<meta name="description" content="Arkan Labs builds the region&#x27;s AI capabilities with the institutions that run it: made here, proven in real work, then opened to everyone who needs them.">
-<meta property="og:title" content="Arkan Labs · Building the region&#x27;s AI capabilities">
-<meta property="og:description" content="Arkan Labs builds the region&#x27;s AI capabilities with the institutions that run it: made here, proven in real work, then opened to everyone who needs them.">
+<title>Arkan Labs · Advancing the region&#x27;s frontier capabilities</title>
+<meta name="description" content="Arkan Labs is an applied AI lab in the Dubai International Financial Centre, advancing the region&#x27;s frontier capabilities with the institutions that run it.">
+<meta property="og:title" content="Arkan Labs · Advancing the region&#x27;s frontier capabilities">
+<meta property="og:description" content="Arkan Labs is an applied AI lab in the Dubai International Financial Centre, advancing the region&#x27;s frontier capabilities with the institutions that run it.">
 <meta property="og:image" content="/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -205,9 +206,9 @@
   <div class="film" id="film" aria-hidden="true"></div>
   <div class="shade" aria-hidden="true"></div>
   <div class="in htext">
-    <h1 data-i18n="hero.h">Building the region's AI capabilities.</h1>
-    <p class="lead" data-i18n="hero.p">Made here, with the institutions that run the region. Proven in their real work, then opened to everyone who needs them.</p>
-    <div class="row"><a class="pill lg" href="/contact" data-i18n="hero.cta">Start a conversation</a><a class="ghost lg" href="/ecosystem" data-i18n="hero.more">See what we build</a></div>
+    <h1 data-i18n="hero.h">Advancing the region's frontier capabilities.</h1>
+    <p class="lead" data-i18n="hero.p">An applied AI lab in the Dubai International Financial Centre. We build frontier systems with the institutions that run the region, prove them in their most demanding work, and scale them across it.</p>
+    <div class="row"><a class="pill lg" href="/contact" data-i18n="hero.cta">Partner with us</a><a class="ghost lg" href="/ecosystem" data-i18n="hero.more">See what we build</a></div>
   </div>
   <a class="cue" href="#why" aria-label="Scroll"><span></span></a>
 </section>
@@ -215,25 +216,25 @@
 <section class="sec why" id="why">
   <div class="in split">
     <span class="label"><span data-i18n="why.chip">Why we exist</span></span>
-    <div><h2 class="big" data-i18n="why.h">Capability is built, not imported.</h2>
-    <p class="lead" data-i18n="why.p">The region's hardest work, in ministries, regulators and the companies that build it, needs systems that read Arabic and English, follow its law, and are trusted by the people who answer for the result.</p></div>
+    <div><h2 class="big" data-i18n="why.h">The frontier is built, not imported.</h2>
+    <p class="lead" data-i18n="why.p">The region is building at a pace few places match. Its institutions should run on systems built at the frontier, built here and owned here, not adapted from elsewhere years later.</p></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="in">
-    <header class="head "><span class="label"><span data-i18n="do.chip">What we do</span></span><h2 data-i18n="do.h">One house for the region's AI capabilities.</h2><p data-i18n="do.p">Each capability is built with the institution that uses it, proven in its own work, and keeps its own name. Arkan Labs builds, partners and runs them.</p></header>
+    <header class="head "><span class="label"><span data-i18n="do.chip">What we do</span></span><h2 data-i18n="do.h">An applied AI lab for the region's frontier.</h2><p data-i18n="do.p">Arkan Labs builds AI systems at the edge of what is possible and takes them into production with the institutions that need them most. Each capability keeps its own name; Arkan Labs builds, backs and runs them.</p></header>
     <div class="tri">
-      <a class="tile" href="/ecosystem"><span class="num">01</span><h3 data-i18n="do.1.h">The ecosystem</h3><p data-i18n="do.1.p">Mihak and Ameen AI stand today. More are rising, each waiting for its founding partner.</p><span class="more" data-i18n="do.go">Read more</span></a>
-      <a class="tile" href="/approach"><span class="num">02</span><h3 data-i18n="do.2.h">How we build</h3><p data-i18n="do.2.p">One partner and one real problem. Built with its people, proven on live work, then opened to the region.</p><span class="more" data-i18n="do.go">Read more</span></a>
-      <a class="tile" href="/about"><span class="num">03</span><h3 data-i18n="do.3.h">Who we are</h3><p data-i18n="do.3.p">A company in the Dubai International Financial Centre, named for the pillars a thing stands on.</p><span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/ecosystem"><span class="num">01</span><h3 data-i18n="do.1.h">The ecosystem</h3><p data-i18n="do.1.p">Mihak and Ameen AI are live today. Four more frontiers are open, each waiting for its founding partner.</p><span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/approach"><span class="num">02</span><h3 data-i18n="do.2.h">How we build</h3><p data-i18n="do.2.p">One partner, one hard problem. Built at the frontier, proven on live work, then scaled across the region.</p><span class="more" data-i18n="do.go">Read more</span></a>
+      <a class="tile" href="/about"><span class="num">03</span><h3 data-i18n="do.3.h">Who we are</h3><p data-i18n="do.3.p">An applied AI lab in the Dubai International Financial Centre, named for the pillars a thing stands on.</p><span class="more" data-i18n="do.go">Read more</span></a>
     </div>
   </div>
 </section>
 
 <section class="sec deep">
   <div class="in">
-    <header class="head "><span class="label"><span data-i18n="eco.chip">The ecosystem</span></span><h2 data-i18n="eco.h">Two capabilities stand. More are rising.</h2></header>
+    <header class="head "><span class="label"><span data-i18n="eco.chip">The ecosystem</span></span><h2 data-i18n="eco.h">Two capabilities live. More frontiers open.</h2></header>
     <div class="prods"><article class="prod" id="mihak">
   <div class="pic"><img src="/img/mihak.webp" alt="Mihak&#x27;s seal around a contractor bill, every line checked" loading="lazy" width="1200" height="750"></div>
   <div class="body">
@@ -260,22 +261,22 @@
 
 <section class="sec">
   <div class="in">
-    <header class="head "><span class="label"><span data-i18n="ap.chip">How we build</span></span><h2 data-i18n="ap.h">Every capability starts with one partner and one real problem.</h2></header>
-    <ol class="steps"><span class="line" aria-hidden="true"></span><li><span class="node">01</span><h3 data-i18n="ap.1.h">Partner</h3><p data-i18n="ap.1.p">An institution brings a problem it has today, and the people who know it best.</p></li><li><span class="node">02</span><h3 data-i18n="ap.2.h">Build</h3><p data-i18n="ap.2.p">We build with those people, under their law, in Arabic and English, on their real records.</p></li><li><span class="node">03</span><h3 data-i18n="ap.3.h">Prove</h3><p data-i18n="ap.3.p">It runs on live work and is measured against the partner's own results, not a demonstration.</p></li><li><span class="node">04</span><h3 data-i18n="ap.4.h">Scale</h3><p data-i18n="ap.4.p">Once proven, it is opened to institutions across the UAE and the GCC.</p></li></ol>
+    <header class="head "><span class="label"><span data-i18n="ap.chip">How we build</span></span><h2 data-i18n="ap.h">Every capability starts with one partner and one hard problem.</h2></header>
+    <ol class="steps"><span class="line" aria-hidden="true"></span><li><span class="node">01</span><h3 data-i18n="ap.1.h">Partner</h3><p data-i18n="ap.1.p">A leading institution brings a problem that matters, and the people who know it best.</p></li><li><span class="node">02</span><h3 data-i18n="ap.2.h">Build</h3><p data-i18n="ap.2.p">We build at the frontier with those people, on their real work, under their rules.</p></li><li><span class="node">03</span><h3 data-i18n="ap.3.h">Prove</h3><p data-i18n="ap.3.p">It runs on live work and is measured against the partner's own results. No demonstrations.</p></li><li><span class="node">04</span><h3 data-i18n="ap.4.h">Scale</h3><p data-i18n="ap.4.p">Once proven, it is opened to institutions across the UAE and the GCC.</p></li></ol>
   </div>
 </section>
 
 <section class="sec deep">
   <div class="in">
-    <header class="head "><span class="label"><span data-i18n="pr.chip">What we stand on</span></span><h2 data-i18n="pr.h">Four rules under everything we build.</h2></header>
-    <div class="rules"><div class="rule"><span class="num">01</span><h3 data-i18n="pr.1.h">Built in the region</h3><p data-i18n="pr.1.p">Hosted, governed and run where the partner's rules require. Its records stay under its control.</p></div><div class="rule"><span class="num">02</span><h3 data-i18n="pr.2.h">Arabic and English, from the first line</h3><p data-i18n="pr.2.p">Both languages are designed in from the start, not translated at the end.</p></div><div class="rule"><span class="num">03</span><h3 data-i18n="pr.3.h">Every answer shows its proof</h3><p data-i18n="pr.3.p">A finding comes with the evidence behind it, so anyone who answers for it can check it.</p></div><div class="rule"><span class="num">04</span><h3 data-i18n="pr.4.h">People decide</h3><p data-i18n="pr.4.p">Our systems read, check and work things out. The institution's own people make the call.</p></div></div>
+    <header class="head "><span class="label"><span data-i18n="pr.chip">Our principles</span></span><h2 data-i18n="pr.h">Four principles under everything we build.</h2></header>
+    <div class="rules"><div class="rule"><span class="num">01</span><h3 data-i18n="pr.1.h">Sovereign by design</h3><p data-i18n="pr.1.p">Hosted, governed and run where our partners' rules require. Their data stays under their control.</p></div><div class="rule"><span class="num">02</span><h3 data-i18n="pr.2.h">In production, not on paper</h3><p data-i18n="pr.2.p">We ship systems that run on live work, not research that stays in a lab.</p></div><div class="rule"><span class="num">03</span><h3 data-i18n="pr.3.h">Evidence behind every answer</h3><p data-i18n="pr.3.p">Every finding carries the evidence behind it, so whoever answers for it can check it.</p></div><div class="rule"><span class="num">04</span><h3 data-i18n="pr.4.h">People decide</h3><p data-i18n="pr.4.p">Our systems do the reading, checking and calculating. The decision stays with the people who answer for it.</p></div></div>
   </div>
 </section>
 <section class="cta">
   <div class="in">
     <div class="ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="1"/></svg></div>
     <h2 data-i18n="cta.h">Bring us the problem that matters most.</h2>
-    <p data-i18n="cta.p">A few lines are enough. We read every message, in Arabic or English.</p>
+    <p data-i18n="cta.p">A few lines are enough. We read every message.</p>
     <div class="row"><a class="pill lg" href="/contact" data-i18n="cta.go">Start a conversation</a></div>
   </div>
 </section>
@@ -285,11 +286,11 @@
     <div class="ftop">
       <div class="fbrand">
         <a class="brand" href="/"><img class="mk" src="/img/mark-128.webp" alt="" width="128" height="128"><span class="word">ARKAN <b>LABS</b></span></a>
-        <p data-i18n="ft.line">Building the region's AI capabilities.</p>
+        <p data-i18n="ft.line">Advancing the region's frontier capabilities.</p>
       </div>
       <div class="fcols">
         <div><small data-i18n="ft.co">Company</small><a href="/about" data-i18n="nav.about">About</a><a href="/approach" data-i18n="nav.approach">Approach</a><a href="/contact?door=join" data-i18n="ft.join">Careers</a></div>
-        <div><small data-i18n="ft.eco">Ecosystem</small><a href="/ecosystem#mihak">Mihak</a><a href="/ecosystem#ameen">Ameen AI</a><a href="/ecosystem#open" data-i18n="ft.open">Open sites</a></div>
+        <div><small data-i18n="ft.eco">Ecosystem</small><a href="/ecosystem#mihak">Mihak</a><a href="/ecosystem#ameen">Ameen AI</a><a href="/ecosystem#open" data-i18n="ft.open">Open frontiers</a></div>
         <div><small data-i18n="ft.ct">Contact</small><a href="/contact?door=partner" data-i18n="ct.d1">Partner with us</a><a href="/contact?door=invest" data-i18n="ct.d2">Invest</a><a href="/contact?door=join" data-i18n="ct.d3">Join the team</a></div>
       </div>
     </div>
