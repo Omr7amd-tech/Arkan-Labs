@@ -115,7 +115,7 @@ def pagehero(prefix, chip, h, p, extra=""):
 
 
 STEPS = [("Partner", "A leading institution brings a problem that matters, and the people who know it best."),
-         ("Build", "We build at the frontier with those people, on their real work, under their rules."),
+         ("Build", "We build at the frontier with those people, tailored to their work and their rules."),
          ("Prove", "It runs on live work and is measured against the partner's own results. No demonstrations."),
          ("Scale", "Once proven, it is opened to institutions across the UAE and the GCC.")]
 
@@ -177,7 +177,7 @@ HOME = f'''<section class="hero" id="top" aria-label="Arkan Labs">
   <div class="shade" aria-hidden="true"></div>
   <div class="in htext">
     {t("hero.h", "Advancing the region's frontier capabilities.", "h1")}
-    {t("hero.p", "An applied AI lab in the Dubai International Financial Centre. We build frontier systems with the institutions that run the region, prove them in their most demanding work, and scale them across it.", "p", "lead")}
+    {t("hero.p", "An applied AI lab in the Dubai International Financial Centre. We build frontier systems tailored to the institutions that run the region, prove them in their most demanding work, and scale them across it.", "p", "lead")}
     <div class="row"><a class="pill lg" href="/contact" data-i18n="hero.cta">Partner with us</a><a class="ghost lg" href="/ecosystem" data-i18n="hero.more">See what we build</a></div>
   </div>
   <a class="cue" href="#why" aria-label="Scroll"><span></span></a>
@@ -356,7 +356,7 @@ NOTFOUND = f'''<section class="phero nf">
 
 PAGES = [
     ("index", "home", "Arkan Labs · Advancing the region's frontier capabilities",
-     "Arkan Labs is an applied AI lab in the Dubai International Financial Centre, advancing the region's frontier capabilities with the institutions that run it.", HOME, True),
+     "Arkan Labs is an applied AI lab in the Dubai International Financial Centre, advancing the region's frontier capabilities, tailored to the institutions that run it.", HOME, True),
     ("about", "about", "About · Arkan Labs", "Arkān: the pillars. Our mission, our vision, what we stand on, and where we are.", ABOUT, False),
     ("ecosystem", "eco", "Ecosystem · Arkan Labs", "Mihak and Ameen AI are live today. More frontiers are open, each waiting for its founding partner.", ECO, False),
     ("approach", "approach", "How we build · Arkan Labs", "Every capability starts with one partner and one hard problem: partner, build, prove, scale.", APPROACH, False),
