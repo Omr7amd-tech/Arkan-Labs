@@ -109,3 +109,8 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 ## Draft v09 (7 December 2026)
 - 11.11 back to the template's text, with one sentence added: "The CTO is responsible for all technical and technological
   matters and the technological direction of the Company." No reporting lines (the founders: keep it general).
+
+## Draft v10 (7 December 2026)
+- Board decisions are made with the consent of all directors in office; the Chairman has no casting vote (11.6).
+  Written Board resolutions are signed by all directors in office (11.7). Nothing else changed from v09: directors
+  stay appointed and removed by Special Resolution (11.2, 11.3, 13.10(a)).
