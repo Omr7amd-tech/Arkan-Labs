@@ -72,3 +72,16 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 ## Draft v03 (7 December 2026)
 - 11.10(a): no co-signature. The founders never asked for one (it was Claude's suggestion, wrongly put into v02); the CEO
   signs "independently and without co-signature", as in the template.
+
+## Draft v04 (7 December 2026)
+- Founder Consent removed (the founders: with Special Resolutions at 75% and a 51/49 split, every major matter needs
+  both of them anyway). The one matter it held that 75% did not was the Board: directors were appointed and removed by
+  Ordinary Resolution, so 51% alone could change the Board. Now 11.2: directors, including the Chairman, are appointed
+  and removed by a Special Resolution (13.10(a) to match); 11.3: a director beyond the initial two needs a Special
+  Resolution.
+- References removed: 11.8A, 11.9 (the CEO and CTO appointed and removed by the Board, as in the template), 16.1
+  (the Articles change by Special Resolution alone).
+- Article 23 is now "Founding Shareholders": the old 23.2 and 23.3 (who is a founder; the death of a founder) become
+  23.1 and 23.2, with their cross-references.
+- 11.10A (monthly reports) removed: not needed now; the Board meets at least once a quarter (11.5).
+- The 60% threshold (decision D above) no longer applies.
