@@ -25,19 +25,23 @@ discretion (7.3(a)), and outside the right of first refusal. A grantee only gets
 (15.8). Changes to the pool need Founder Consent (23.1(g)). That is already open-ended and at the founders'
 discretion, so the proposal is to keep it as it is.
 
-## Open
-A. Who the user is in the document (full legal name, nationality).
-B. Objects: should Arkan be able to hold shares in and invest in companies (so it can later become the holding company
-   of Ameen AI, Mihak and the next ventures), and provide services to them?
-C. Shareholding split between the two founders.
-D. Founder Consent: does 60% mean (i) Founder Consent applies while the founders together hold at least 60%, or (ii)
-   something else (the split)? With two founders, must both consent?
-E. Board: with equal votes and two directors, does the Chairman keep the casting vote (it decides every tie)?
-   Board size (Ameen: 1 to 5)? Who holds the consent right over adding directors (Ameen's 11.3)?
-F. CEO's authority: unlimited, as in Ameen, or limits above which the Board must approve? The CTO: an Officer
-   under the CEO's delegation letter (as the template), or powers of his own in the Articles (technology, IP)?
-G. Thresholds: Simple Majority above 50%, Special Resolution 75%?
-H. Transfers and deadlock: as Ameen (first refusal 30 days, tag-along from 25%, drag-along by Special Resolution,
-   DIAC mediation then buy-sell)?
-I. Investors: anything specific now (investor director, information rights), or the generic share-class power (15.5)?
-J. Mechanics: financial year January to December, IFRS, DIFC Courts, English, notices by email, signing by DocuSign?
+## Decided (7 December 2026)
+
+| # | Topic | Decision | In the draft |
+|---|---|---|---|
+| A | Founders | Mr. Vasilii Voziakov (British) and Mr. Omar Hamed Amiri (UAE), as in the Ameen AOA. | Preamble, definitions and signatures unchanged. |
+| B | Objects | Arkan may hold and invest in companies and provide services to them. | 4.1: new item (v); the catch-all becomes (vi). |
+| C | Split | Omar 51%, Vasilii 49%. | Not in the Articles (as Ameen): the register of members records it. |
+| D | Founder Consent | Applies while the founders together hold at least 60% (Ameen: 30%). | 23.1. |
+| E | Board | One vote each; Vasilii Chairman with the casting vote; 1 to 5 directors and the initial Board as Ameen. | 11.6. |
+| F | Equal partners | Neither holds anything over the other; formally Omar is CEO, Vasilii CTO. | 11.3 (new directors: Founder Consent, not Vasilii alone); 11.9 (CEO and CTO; removing either needs Founder Consent); 11.11 (the CTO reports to the Board, not the CEO); 23.1 (no founder's consent is singled out). |
+| G | Thresholds | Simple Majority above 50%, Special Resolution 75%, as Ameen. | Unchanged. |
+| H | Transfers, deadlock | As Ameen, including the consent route in 9.2 (a transfer outside first refusal needs a Special Resolution). | Unchanged. |
+| I | Investors | Nothing investor-specific. | Unchanged. |
+| J | Mechanics | As Ameen. | Unchanged. |
+
+## Drafts
+- `Arkan_Labs_AOA_draft_v01_Clean.docx`: the Articles, blanks ([●]) highlighted.
+- `Arkan_Labs_AOA_draft_v01_Redline_vs_Ameen_AOA_v05.docx`: every change against the Ameen AOA as tracked changes
+  (12 paragraphs; accepting them all gives the clean copy).
+- Kept as in the template: there is no Article 9.27 (9.26 is followed by 9.28).
