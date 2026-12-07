@@ -105,3 +105,7 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - 11.9 phrased as the template phrases it: "The Board appoints Mr. Omar Hamed Amiri as the Chief Executive Officer (CEO) and
   Mr. Vasilii Voziakov as the Chief Technology Officer (CTO) of the Company. The CEO and the CTO shall be appointed and
   removed by a resolution of the Board."
+
+## Draft v09 (7 December 2026)
+- 11.11 back to the template's text, with one sentence added: "The CTO is responsible for all technical and technological
+  matters and the technological direction of the Company." No reporting lines (the founders: keep it general).
