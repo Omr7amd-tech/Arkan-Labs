@@ -45,3 +45,26 @@ discretion, so the proposal is to keep it as it is.
 - `Arkan_Labs_AOA_draft_v01_Redline_vs_Ameen_AOA_v05.docx`: every change against the Ameen AOA as tracked changes
   (12 paragraphs; accepting them all gives the clean copy).
 - Kept as in the template: there is no Article 9.27 (9.26 is followed by 9.28).
+
+## Draft v02 (7 December 2026): a holding company, strategic decisions with the Board
+The founders: all strategic decisions are governed by the Board; the CEO remains the CEO, leading and running the
+Company within the Board's decisions and limits (worded as a framework, not as restrictions).
+- 11.8A (new): the decisions taken by the Board: strategy and the Approved Budget; new lines, markets and ventures;
+  buying, setting up, selling or diluting subsidiaries and stakes; Arkan's votes and nominees in its ventures;
+  spending outside the budget or above the Delegation of Authority; borrowing and guarantees; bank accounts and
+  signatories; senior hires and pay, equity and bonus schemes; large or exclusive contracts; core IP; large claims;
+  the Delegation of Authority itself.
+- 11.8B (new): each Subsidiary takes the same decisions with the Board's approval; Arkan's nominees follow the Board.
+- 11.10 (rewritten): "The CEO leads the Company and is responsible for its management and day-to-day operations…"
+  within the Approved Budget and the Delegation of Authority; a second director's signature above its limit.
+- 11.10A (new): monthly management accounts and a short report to the Board.
+- 11.5: five Business Days' notice of Board meetings, with the agenda, unless all directors agree to less.
+- Definitions (new): Approved Budget, Delegation of Authority, Group, Group Company, Subsidiary.
+- 11.17: the indemnity covers anyone serving as a director or officer of a Group Company at Arkan's request.
+- 12.4: consolidated Group accounts where IFRS or the law requires them.
+- Removed: 8.3(a) (the priced-equity-round exception to pre-emption); 18.8 (the exit waterfall) and its references
+  in 18.6 and 22.2(b).
+- Fixed: eight words split by the PDF extraction in v01 (e.g. "bu siness", "Pre - emption").
+- Numbered 11.8A, 11.8B and 11.10A so no existing article number or cross-reference moves.
+- Still to do: the Delegation of Authority itself (the limits), approved by the Board; a shareholders' agreement
+  for what should not be public (opportunities first to Arkan, roles, IP assignment, leavers, buy-sell pricing).
