@@ -90,3 +90,8 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - 11.1 keeps the initial Board by name (Vasilii Voziakov, Director and Chairman; Omar Hamed Amiri, Director): it belongs to incorporation.
 - 11.9 no longer reads as a Board resolution ("The Board appoints…"): it states the initial officers (Omar Hamed Amiri, CEO;
   Vasilii Voziakov, CTO), and that the CEO and the CTO are appointed and removed by a resolution of the Board.
+
+## Draft v06 (7 December 2026)
+- Bank accounts are not a Board decision: 11.8A(g) (opening or closing bank accounts, signatories) removed and the
+  items after it relettered (g) to (k). 11.10(c): the CEO may open, operate and close the Company's bank accounts, as
+  in the template; any Officer the CEO grants that right to may do the same (11.10(g)).
