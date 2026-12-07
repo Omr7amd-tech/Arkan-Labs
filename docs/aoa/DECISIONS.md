@@ -95,3 +95,8 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - Bank accounts are not a Board decision: 11.8A(g) (opening or closing bank accounts, signatories) removed and the
   items after it relettered (g) to (k). 11.10(c): the CEO may open, operate and close the Company's bank accounts, as
   in the template; any Officer the CEO grants that right to may do the same (11.10(g)).
+
+## Draft v07 (7 December 2026)
+- Senior employees are a CEO decision: 11.8A item on their appointment, removal and pay, and on equity and bonus
+  schemes, removed (nothing written in its place); the items after it relettered (g) to (j). 11.10(d) back to the
+  template's wording (all employees, other than Officers reserved to the Board under 11.8(b)).
