@@ -85,3 +85,8 @@ Company within the Board's decisions and limits (worded as a framework, not as r
   23.1 and 23.2, with their cross-references.
 - 11.10A (monthly reports) removed: not needed now; the Board meets at least once a quarter (11.5).
 - The 60% threshold (decision D above) no longer applies.
+
+## Draft v05 (7 December 2026)
+- 11.1 keeps the initial Board by name (Vasilii Voziakov, Director and Chairman; Omar Hamed Amiri, Director): it belongs to incorporation.
+- 11.9 no longer reads as a Board resolution ("The Board appoints…"): it states the initial officers (Omar Hamed Amiri, CEO;
+  Vasilii Voziakov, CTO), and that the CEO and the CTO are appointed and removed by a resolution of the Board.
