@@ -100,3 +100,8 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - Senior employees are a CEO decision: 11.8A item on their appointment, removal and pay, and on equity and bonus
   schemes, removed (nothing written in its place); the items after it relettered (g) to (j). 11.10(d) back to the
   template's wording (all employees, other than Officers reserved to the Board under 11.8(b)).
+
+## Draft v08 (7 December 2026)
+- 11.9 phrased as the template phrases it: "The Board appoints Mr. Omar Hamed Amiri as the Chief Executive Officer (CEO) and
+  Mr. Vasilii Voziakov as the Chief Technology Officer (CTO) of the Company. The CEO and the CTO shall be appointed and
+  removed by a resolution of the Board."
