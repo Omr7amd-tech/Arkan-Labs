@@ -56,7 +56,7 @@ Company within the Board's decisions and limits (worded as a framework, not as r
   the Delegation of Authority itself.
 - 11.8B (new): each Subsidiary takes the same decisions with the Board's approval; Arkan's nominees follow the Board.
 - 11.10 (rewritten): "The CEO leads the Company and is responsible for its management and day-to-day operations…"
-  within the Approved Budget and the Delegation of Authority; a second director's signature above its limit.
+  within the Approved Budget and the Delegation of Authority.
 - 11.10A (new): monthly management accounts and a short report to the Board.
 - 11.5: five Business Days' notice of Board meetings, with the agenda, unless all directors agree to less.
 - Definitions (new): Approved Budget, Delegation of Authority, Group, Group Company, Subsidiary.
@@ -68,3 +68,7 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - Numbered 11.8A, 11.8B and 11.10A so no existing article number or cross-reference moves.
 - Still to do: the Delegation of Authority itself (the limits), approved by the Board; a shareholders' agreement
   for what should not be public (opportunities first to Arkan, roles, IP assignment, leavers, buy-sell pricing).
+
+## Draft v03 (7 December 2026)
+- 11.10(a): no co-signature. The founders never asked for one (it was Claude's suggestion, wrongly put into v02); the CEO
+  signs "independently and without co-signature", as in the template.
