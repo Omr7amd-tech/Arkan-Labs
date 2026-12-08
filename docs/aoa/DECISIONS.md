@@ -114,3 +114,9 @@ Company within the Board's decisions and limits (worded as a framework, not as r
 - Board decisions are made with the consent of all directors in office; the Chairman has no casting vote (11.6).
   Written Board resolutions are signed by all directors in office (11.7). Nothing else changed from v09: directors
   stay appointed and removed by Special Resolution (11.2, 11.3, 13.10(a)).
+
+## Draft v11 (8 December 2026)
+- Name: Arkan Labs Ltd. (title, "Company" definition, Article 3, footer).
+- Registered office and notices: Innovation One, Dubai International Financial Centre, Dubai, as Ameen AI Ltd.'s (5.1,
+  19.3).
+- Article 2 no longer states a registration number: the Registrar issues it on incorporation.
